@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Numerical search (floating point, not a proof): critical points with V > 0 of the six-scalar model of Guarino, arXiv:1508.05055, (46)-(51),
 for SO(8), SO(6,2), SO(4,4) (two choices of the Z2, see potential_exact.py), at several values of the dyonic parameter c. For every point: V, the six masses m^2/V in units with M_Planck = 1,
-Pi = 27 chi_1 chi_2 chi_3 and the number N of the paper. Theorem 4 of the paper says: Pi != 0 and N < 4 imply a negative mass squared, for either sign of V; this is tested here, also at points with V < 0 (not printed).
+Pi = 27 chi_1 chi_2 chi_3 and the number N of the paper. Theorem 5 of the paper says: Pi != 0 and N < 4 imply a negative mass squared, for either sign of V; this is tested here, also at points with V < 0 (not printed).
 usage: critical_points.py [STARTS] [SEED]      Prints RESULT ... PASSED or OPEN; exit code 1 if a point contradicts the paper."""
 import sys, time
 import numpy as np

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Exact identities for the two lines Re v = 0 and |v| = 1 (Section 4 of the paper), by expansion with rational coefficients. Standard library only, no random numbers in part 1 and 2.
+"""Exact identities for the two lines Re v = 0 and |v| = 1 (Section 5 of the paper), by expansion with rational coefficients. Standard library only, no random numbers in part 1 and 2.
 
-Part 1. The closed form of the potential (Proposition 8): V/(1+c^2) = (1/6) [ e (h-12P) + x3 l3 U0 - e x1 l1 U1 - x2 l2 U2 ],
+Part 1. The closed form of the potential (Proposition 9): V/(1+c^2) = (1/6) [ e (h-12P) + x3 l3 U0 - e x1 l1 U1 - x2 l2 U2 ],
         as an identity between polynomials in c and the six real fields, for SO(8), SO(6,2) and both rows of SO(4,4).
-Part 2. The formulas for the labels in T1, T2, T3 and the longer identities that the proof of Theorem 3 uses.
+Part 2. The formulas for the labels in T1, T2, T3 and the longer identities that the proof of Theorem 4 uses.
 Part 3. The potential in another form (seven variables, one of them conjugated at a time) at random rational points: closed form again, the two reflections,
         and the fact that the second reflection is not a symmetry for SO(7,1) and SO(5,3).
 Every identity is also tested with one changed constant (control); the changed one must fail.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Theorem 5 of the paper by full expansion with integer coefficients (no random numbers): for SO(8), SO(6,2), SO(4,4) and every c, the N = 1 potential of the
+"""Theorem 6 of the paper by full expansion with integer coefficients (no random numbers): for SO(8), SO(6,2), SO(4,4) and every c, the N = 1 potential of the
 superpotential printed in arXiv:1508.05055, (46)-(51), is  V = (|sig|^2/6) [e(h-4p0) + X.U],  X.X = D = sum chi_a l_a^2.
-Then the formulas of Lemma 6 in the variables theta, xi, zeta.
+Then the formulas of Lemma 7 in the variables theta, xi, zeta.
 Variables: c, t = x+iy, v = r+is, u = a+ib. Needs python-flint. Prints RESULT ... PASSED or OPEN; exit code 1 if anything is open."""
 import sys, time
 import flint
@@ -47,7 +47,7 @@ for name, p in P.items():
     # 6V 128 y^3 b s^3 = q,  so  6 V 128 y^3 s^3 = Z + X.U ;  claim: = |sig|^2-free form  128 y^3 s^3 [e(h-4p0) + X'.U]
     z3, d3 = three(name); ok1 = 96*Z == 128*s*z3; D = X0*X0-X1*X1-X2*X2; ok2 = 24*24*64*D == 128*128*d3; z4, d4 = three(name, 1); ctl = 24*24*64*D != 128*128*d4
     good = ok and ok1 and ok2 and ctl; bad += not good; print('RESULT expansion %-8s %s  linear in U: %s, Z: %s, X.X = D: %s (%d terms), control with 4n -> 5n rejected: %s' % (name, 'PASSED' if good else 'OPEN', ok, ok1, ok2, len(d3.to_dict()), ctl))
-# ---- Lemma 6: N, p0 = N+2, the equation (E) in (theta, xi); r3 = sqrt 3 is a variable that is reduced by r3^2 = 3
+# ---- Lemma 7: N, p0 = N+2, the equation (E) in (theta, xi); r3 = sqrt 3 is a variable that is reduced by r3^2 = 3
 ct2 = flint.fmpz_mpoly_ctx.get(('w', 'k', 'x', 'y'), 'lex'); w, k, x_, y_ = ct2.gens(); o2 = ct2.constant(1)
 def red(q, W):                                        # q modulo W^2 = 3, W the first variable
     g = q.context().gens(); r = q
@@ -69,7 +69,7 @@ def lemma5(order, spoil=0):
     eq = 2*rg*f-((a2+x2)*f*f+f*f*f*f-(8+spoil)*j*j-4*a2*f*f); return ok, len(red(eq, w).to_dict()) == 0
 r1, r2, r3 = lemma5((0, 1, 2)), lemma5((0, 2, 1)), lemma5((0, 1, 2), 1); good = all(r1) and all(r2) and not r3[1]; bad += not good
 print('RESULT expansion N, p0 = N+2 and equation (E), both orders of the labels %s, control with 8 -> 9 rejected: %s' % ('PASSED' if good else 'OPEN', not r3[1]))
-# ---- Lemma 6: D = h^2+(8/3)F on (E). Variables theta = a+ib, xi = c+id, zeta = p+iq; the difference is a multiple of (E)
+# ---- Lemma 7: D = h^2+(8/3)F on (E). Variables theta = a+ib, xi = c+id, zeta = p+iq; the difference is a multiple of (E)
 ct3 = flint.fmpz_mpoly_ctx.get(('w', 'a', 'b', 'c', 'd', 'p', 'q'), 'lex'); w, a_, b_, c_, d_, p_, q_ = ct3.gens(); o3 = ct3.constant(1); th, xi, ze = C(a_, b_), C(c_, d_), C(p_, q_); m = [C(2*o3, 0*o3), C(-o3, w), C(-o3, -w)]
 g = xi*xi+scal(th*th, -1); A2 = th.norm(); N = A2+xi.norm(); j = a_*c_+b_*d_; Q_ = A2+j*j; q0 = 16*j*j+4*A2-1; rho = (N-1)*(N-1)-36*Q_; gc = g.conj(); one3 = C(o3, 0*o3)
 mu = summ(gc*gc, scal(th*gc, -4), scal(th*th, -32), scal(th.conj(), -12*N), scal(g, 6*o3)); z2 = ze*ze; F = q0*((z2*ze).re-1)+rho*(ze.norm()-1)+(mu*(z2+scal(ze.conj(), -1))).re

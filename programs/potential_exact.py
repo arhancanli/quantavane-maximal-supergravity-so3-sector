@@ -6,7 +6,7 @@ Part A. The scalar potential of maximal supergravity in terms of the embedding t
         on the six scalars invariant under SO(3) x Z2 is the N = 1 potential of the superpotential printed by
         A. Guarino, arXiv:1508.05055, equations (46), (48), (49), (51) and Table I (with g = 1), for SO(8), SO(6,2), SO(4,4).
         For SO(4,4) also with the other choice of the Z2, p = q = (-2,2,-2,2), which is not in Table I.
-Part B. That N = 1 potential is the three-label form of our paper (Theorem 5 and Lemma 6), with the N = 8 equation and the derivative in t.
+Part B. That N = 1 potential is the three-label form of our paper (Theorem 6 and Lemma 7), with the N = 8 equation and the derivative in t.
 Part C. Controls: one changed constant, and the comparison must fail.
 
 Every comparison is an identity between rational functions with integer coefficients (and i, and a cube root of unity w).

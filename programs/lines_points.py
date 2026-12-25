@@ -2,7 +2,7 @@
 """Critical points on the two lines Re v = 0 and |v| = 1, from the formulas of the paper (floating point).
 For every point: gradient and the six masses from the full potential of the superpotential (W), without the formulas that gave the point; the mean of the
 second derivatives in the two real directions of the known N = 1 condition (positive: that condition says nothing), for both singlet gravitini.
-The values are compared with the table of Section 8 of the paper; the table was made from earlier runs of the same formulas, so this only shows that nothing has changed. Controls: a wrong equation for a family, a wrong position of u, and the exception of Theorem 1,
+The values are compared with the table of Section 9 of the paper; the table was made from earlier runs of the same formulas, so this only shows that nothing has changed. Controls: a wrong equation for a family, a wrong position of u, and the exception of Theorem 2,
 at which the test for a negative eigenvalue must find none.   Prints RESULT ... PASSED or OPEN; exit code 1 if anything is open."""
 import sys, time
 import numpy as np

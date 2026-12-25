@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The constants of Section 6 (domain of the computation), and random tests of the inequalities behind them.
+"""The constants of Section 7 (domain of the computation), and random tests of the inequalities behind them.
 Part 1: every number is rational; square roots are rounded up or down, so the printed bounds are true bounds. Part 2: floating-point tests at random points
 that satisfy equation (E) of the paper, with rho >= 0 (not a proof; a wrong inequality would show). Standard library only. RESULT ... PASSED or OPEN; exit code 1 if anything is open."""
 import cmath, math, random, sys
@@ -12,7 +12,7 @@ f = lambda x: '%.3f' % float(x)
 # ---- T^2+m^2 = N >= 4 and T^2+m^2-1 >= 6 sqrt(|theta|^2+j^2) >= 6 T |m|, so x = |m|/T satisfies 1+x^2 > 6 x: x^2 < r = 17-12 sqrt 2
 r = 17-12*dn(2); a2 = (1+r)/4; say('m^2/T^2 <= 0.02944, 1/T^2 <= 0.2574, 1/T <= 0.5074', r <= Q('0.02944')+Q(1, 10**5) and a2 <= Q('0.2574') and up(a2) <= Q('0.5074'))
 A2 = Q('0.2574'); G2 = Q('1.02945')                   # n1/T^2 = 1+m^2/T^2-1/T^2 <= G2-a^2
-# ---- Lemma 15: u = q(y-1)/n1^2.   (N2): 3u sqrt(y)/(sqrt(y)+1) <= 1+1.5k+(1+a0)(2+2 sqrt(1.5(u+Psi)+x))
+# ---- Lemma 16: u = q(y-1)/n1^2.   (N2): 3u sqrt(y)/(sqrt(y)+1) <= 1+1.5k+(1+a0)(2+2 sqrt(1.5(u+Psi)+x))
 def kap(y0):                                          # sup over l of min(4.5 l/y0, 1/(8 l)) (2+12 l)
     l = up(y0/36); return Q(9, 2)*l/y0*(2+12*l)
 def compact(u, y0):                                   # difference right - left of (N2) at u, and its parts
@@ -64,13 +64,13 @@ while cnt < 20000:
     dd = rnd.choice([1, -1])*math.sqrt(nn-ga*ga); e = (complex((al*ga-be*dd)/nn, (be*ga+al*dd)/nn))**(1/3); th = e*complex(c*T, -m*s_); xi = e*complex(-c*m, s_*T); N = abs(th)**2+abs(xi)**2; j = (th*xi.conjugate()).real; Qq = abs(th)**2+j*j; q = 16*j*j+4*abs(th)**2-1; rho = (N-1)**2-36*Qq
     if rho < 0: neg += N < 4; continue
     cnt += 1; g = xi*xi-th*th; G = abs(g); Th = th*e*e; E = e**6; t3 = (th**3).real; dq = (4*N+2)*q+(64*N+32)*j*j-2-16*t3
-    note('N >= 4', 4-N); note('q >= 0', -q); note('q\' >= 0 (Lemma 14)', -dq/(1+N*q)); note('(Im Theta)^2 <= (N+2) q/(4N)', (Th.imag)**2-(N+2)*q/4/N-1e-12*N*N)
+    note('N >= 4', 4-N); note('q >= 0', -q); note('q\' >= 0 (Lemma 15)', -dq/(1+N*q)); note('(Im Theta)^2 <= (N+2) q/(4N)', (Th.imag)**2-(N+2)*q/4/N-1e-12*N*N)
     if q < .107: note('|Im E| <= 3.05 sqrt q', abs(E.imag)-3.05*math.sqrt(max(q, 0))-1e-7)
     if q < 3.6e-4:
         A = abs(th)**2; dN = 6*N*N+8*N+2-24*Qq+8*A; dg = 6*(N+1)*g+4*N*th.conjugate()+8*th*th; dt = 2*N*th-2*th.conjugate()**2; gc = g.conjugate(); ds = 2*(N+1-2*A)
         dmu = 2*gc*dg.conjugate()-4*dt*gc-4*th*dg.conjugate()-64*th*dt-12*dN*th.conjugate()-12*N*dt.conjugate()+6*ds*g+6*dg; dr = 2*(N-1)*(dN-ds)-36*(4*N*A-4*t3+(8*N+4)*j*j)
         note('|mu\' e^4 - rho\'| <= 150 N^2 sqrt q', abs(dmu*e**4-dr)/N/N-150*math.sqrt(max(q, 0))-1e-6); note('rho\' >= 33 N^2', 33-dr/N/N)
-# ---- the identities behind Lemma 15, at solutions, and the derivatives of rho, mu, q, h along the flow, by differences
+# ---- the identities behind Lemma 16, at solutions, and the derivatives of rho, mu, q, h along the flow, by differences
 def units(b):
     M = [1, W, W*W]; th = sum(M[i]*b[i].real for i in range(3))/3; xi = 1j*sum(M[i]*b[i].imag for i in range(3))/3; N = abs(th)**2+abs(xi)**2; j = (th*xi.conjugate()).real; g = xi*xi-th*th; gc = g.conjugate(); tc = th.conjugate()
     return th, xi, N, j, g, 16*j*j+4*abs(th)**2-1, (N-1)**2-36*(abs(th)**2+j*j), gc*gc-4*th*gc-32*th*th-12*N*tc+6*g
