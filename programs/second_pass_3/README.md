@@ -1,0 +1,9 @@
+# Interval tests: boxes in six variables, second program, third pass
+Programs that check, with interval arithmetic, that a system of three equations and several inequalities in six variables has no solution in given boxes. They are tests: nothing is stated here beyond the printed lines.
+
+**Why a third pass.** Run 51712355504 (branch interval-tests-90) of the second program closed most cells of family 0. In pass 2 it left pieces open in chart 8, all of them at the face where the second variable is 0. There the lists of four functions had a common factor (the square of the second variable), and the list of a fifth one the second variable itself; this becomes visible only when the first equation is used; at the face these functions are 0 on the solutions of the first equation, and rounding decides the sign.
+**What is changed.** In chart 8 the lists `terms.txt`, `terms3p.txt`, `terms3m.txt` are written with the first equation used once more, as it was already done in charts 9 to 12; `programs/boxes.cpp` computes the new auxiliary variable in chart 8 too. On the solutions of the first equation the functions are the same as before. All other charts are unchanged.
+**What this run does.** Only the pieces that run 51712355504 has left open are treated. `programs/join3.py` then checks that every cell of family 0 was closed in pass 1, or by all of its 64 pieces, each exactly once, in pass 2 or in this pass. Passes 1 and 2 are taken from the stored results of that run.
+
+**How to read the result.** Only the line `RESULT family 0, pass 3 and joint verdict PASSED` together with the line `ended: family 0 ALL CLOSED: ...` above it says that the whole list was closed.
+**Controls.** `programs/ci.sh test` is the test of the earlier run, with the new lists. `programs/third.sh test`: five of the open pieces must close; with some of the inequalities left out one of them must stay open; the joint verdict is tried on a small list and must reject six damaged sets.

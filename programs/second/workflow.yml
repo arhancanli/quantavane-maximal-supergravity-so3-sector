@@ -1,0 +1,80 @@
+name: interval tests boxes
+on:
+  push:
+    branches: ['interval-tests-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:                    # list, arithmetic, stored points, the whole chain on a small list: pass 1 starts only if this has passed
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs: { jobs: '${{ steps.s.outputs.jobs }}', number: '${{ steps.s.outputs.number }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: |
+          n=$(awk -v f="$(tr -d ' \n' < family.txt)" '$1 == f { print $2 }' shares.txt); [ -n "$n" ] || exit 1
+          echo "number=$n" >> "$GITHUB_OUTPUT"
+          echo "jobs=$(python3 -c "import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))" "$n")" >> "$GITHUB_OUTPUT"
+      - run: programs/ci.sh test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'test', path: 'out/*.txt' }
+  first:                   # pass 1: all cells, with a time limit for each cell
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { i: '${{ fromJSON(needs.test.outputs.jobs) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: programs/ci.sh first ${{ matrix.i }} ${{ needs.test.outputs.number }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'share_${{ matrix.i }}', path: 'out/share_*.txt' }
+  collect:                 # the list of the cells that pass 1 has left
+    needs: [test, first]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: { jobs: '${{ steps.j.outputs.jobs }}', number: '${{ steps.j.outputs.number }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'share_*', merge-multiple: true, path: 'all1' }
+      - run: programs/ci.sh collect ${{ needs.test.outputs.number }}
+      - id: j
+        run: |
+          n=$(python3 programs/lists.py jobs out/todo.txt); echo "number=$n" >> "$GITHUB_OUTPUT"
+          echo "jobs=$(python3 -c "import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))" "$n")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'todo', path: 'out/todo.txt' }
+  second:                  # pass 2: every cell of that list in 64 pieces
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { i: '${{ fromJSON(needs.collect.outputs.jobs) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: 'todo', path: 'todo' }
+      - run: programs/ci.sh second ${{ matrix.i }} ${{ needs.collect.outputs.number }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'pieces_${{ matrix.i }}', path: 'out/pieces_*.txt' }
+  verdict:
+    needs: [test, first, collect, second]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'share_*', merge-multiple: true, path: 'all' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'pieces_*', merge-multiple: true, path: 'all' }
+      - uses: actions/download-artifact@v4
+        with: { name: 'todo', path: 'all' }
+      - run: programs/ci.sh verdict ${{ needs.test.outputs.number }} ${{ needs.collect.outputs.number }} ${{ needs.test.result }} ${{ needs.first.result }} ${{ needs.collect.result }} ${{ needs.second.result }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'verdict', path: 'out/verdict.txt' }

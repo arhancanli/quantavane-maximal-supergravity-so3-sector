@@ -1,0 +1,93 @@
+name: interval tests boxes, passes 3 and 4
+on:
+  push:
+    branches: ['interval-tests-*']
+permissions:
+  contents: read
+  actions: read
+env:
+  EARLIER: '51704172625'                                    # run of the branch interval-tests-89: passes 1 and 2
+  COMMIT: '3044ef283392e590a07704cc06d4fcecb71a447d'        # its commit
+  GH_TOKEN: '${{ github.token }}'
+jobs:
+  test:                    # the earlier run had the same program and list; tests; the list of the open pieces
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs: { jobs: '${{ steps.j.outputs.jobs }}', number: '${{ steps.j.outputs.number }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: programs/pass.sh same
+      - run: programs/ci.sh test
+      - run: programs/pass.sh test
+      - run: |     # the earlier run has 157 artifacts; download-artifact@v4 sees only 100 of another run, gh sees all
+          for k in 1 2 3; do rm -rf raw; mkdir raw; gh run download "$EARLIER" -R "$GITHUB_REPOSITORY" -p 'share_*' -p 'pieces_*' -p todo -D raw && break; sleep 20; done
+          mkdir -p all; cp raw/*/* all/; echo "artifacts $(ls raw | wc -l), files $(ls all | wc -l)"
+      - run: programs/pass.sh open all
+      - id: j
+        run: |
+          n=$(python3 programs/join4.py jobs out/items3.txt 128 20); echo "number=$n" >> "$GITHUB_OUTPUT"
+          echo "jobs=$(python3 -c "import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))" "$n")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'items3', path: 'out/items3.txt' }
+  third:                   # pass 3: every open piece in 64 parts, four processes in a job
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { i: '${{ fromJSON(needs.test.outputs.jobs) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: 'items3', path: 'items' }
+      - run: programs/pass.sh third ${{ matrix.i }} ${{ needs.test.outputs.number }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'third_${{ matrix.i }}', path: 'out/third/third_*.txt' }
+  left:                    # the list of the items that pass 3 has left open (it may be empty: then pass 4 is one job without items)
+    needs: [test, third]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs: { jobs: '${{ steps.j.outputs.jobs }}', number: '${{ steps.j.outputs.number }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: 'items3', path: 'items' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'third_*', merge-multiple: true, path: 'third' }
+      - run: programs/pass.sh left ${{ needs.test.outputs.number }}
+      - id: j
+        run: |
+          n=$(python3 programs/join4.py jobs out/items4.txt 16 60); echo "number=$n" >> "$GITHUB_OUTPUT"
+          echo "jobs=$(python3 -c "import json,sys; print(json.dumps(list(range(int(sys.argv[1])))))" "$n")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'items4', path: 'out/items4.txt' }
+  fourth:                  # pass 4: every item left open in 64 parts again
+    needs: left
+    runs-on: ubuntu-latest
+    timeout-minutes: 290
+    strategy: { fail-fast: false, max-parallel: 20, matrix: { i: '${{ fromJSON(needs.left.outputs.jobs) }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: 'items4', path: 'items' }
+      - run: programs/pass.sh fourth ${{ matrix.i }} ${{ needs.left.outputs.number }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'fourth_${{ matrix.i }}', path: 'out/fourth/fourth_*.txt' }
+  verdict:                 # passes 1 and 2 of the earlier run, passes 3 and 4 of this run: every list is made again, every file is checked by itself
+    needs: [test, third, left, fourth]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |     # the earlier run has 157 artifacts; download-artifact@v4 sees only 100 of another run, gh sees all
+          for k in 1 2 3; do rm -rf raw; mkdir raw; gh run download "$EARLIER" -R "$GITHUB_REPOSITORY" -p 'share_*' -p 'pieces_*' -p todo -D raw && break; sleep 20; done
+          mkdir -p all; cp raw/*/* all/; echo "artifacts $(ls raw | wc -l), files $(ls all | wc -l)"
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'third_*', merge-multiple: true, path: 'third' }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'fourth_*', merge-multiple: true, path: 'fourth' }
+      - run: programs/pass.sh verdict ${{ needs.test.outputs.number }} ${{ needs.left.outputs.number }} ${{ needs.test.result }} ${{ needs.third.result }} ${{ needs.left.result }} ${{ needs.fourth.result }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'verdict4', path: 'out/verdict4.txt' }

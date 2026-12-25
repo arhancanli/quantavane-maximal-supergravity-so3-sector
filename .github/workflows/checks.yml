@@ -1,0 +1,46 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', 'paper/main.tex', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# Every program prints lines RESULT ... and ends with exit code 1 if anything is open.
+jobs:
+  exact:                   # the two lines, expansion, constants, numerical search, exact comparisons (fixed seed and a seed of this run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: { run: { shell: 'bash -eo pipefail {0}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install numpy python-flint
+      - run: python3 programs/lines_exact.py
+      - run: python3 programs/lines_exact.py ${{ github.run_id }}
+      - run: python3 programs/lines_points.py
+      - run: python3 programs/lines_search.py
+      - run: python3 programs/expansion.py
+      - run: python3 programs/domain_bounds.py
+      - run: python3 programs/critical_points.py 200
+      - run: programs/run_exact.sh
+      - run: programs/run_exact.sh ${{ github.run_id }}
+  intervals:               # self-test of the two interval programs: arithmetic, stored points, controls, the whole chain on a small list
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { program: [first, second], family: [0, 3] } }
+    defaults: { run: { shell: 'bash -eo pipefail {0}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo ${{ matrix.family }} > programs/${{ matrix.program }}/family.txt
+      - run: programs/${{ matrix.program }}/programs/ci.sh test
+  later:                   # the same for the files of the later passes
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: 'bash -eo pipefail {0}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: programs/second_pass_3/programs/ci.sh test
+      - run: programs/second_pass_3/programs/third.sh test
+      - run: programs/first_passes_3_4/programs/ci.sh test
+      - run: programs/first_passes_3_4/programs/pass.sh test

@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use this paper or the programs, please cite them as below. The sector and its superpotential are due to A. Guarino, arXiv:1508.05055; for the SO(8) theory see also N. Bobev, T. Fischbacher and K. Pilch, arXiv:1909.10969."
+title: "An instability theorem for de Sitter points in the SO(3) x Z2 sector of four-dimensional maximal supergravity"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-26
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-maximal-supergravity-so3-sector"
+preferred-citation:
+  type: article
+  title: "An instability theorem for de Sitter points in the SO(3) x Z2 sector of four-dimensional maximal supergravity"
+  authors:
+    - family-names: Canli
+      given-names: Arhan
+      affiliation: Quantavane
+  year: 2026
+  url: "https://github.com/arhancanli/quantavane-maximal-supergravity-so3-sector"
+references:
+  - type: article
+    title: "CSO_c superpotentials"
+    authors:
+      - family-names: Guarino
+        given-names: Adolfo
+    year: 2015
+    url: "https://arxiv.org/abs/1508.05055"
+  - type: article
+    title: "A new N=1 AdS4 vacuum of maximal supergravity"
+    authors:
+      - family-names: Bobev
+        given-names: Nikolay
+      - family-names: Fischbacher
+        given-names: Thomas
+      - family-names: Pilch
+        given-names: Krzysztof
+    year: 2019
+    url: "https://arxiv.org/abs/1909.10969"
+  - type: article
+    title: "Triality, periodicity and stability of SO(8) gauged supergravity"
+    authors:
+      - family-names: Borghese
+        given-names: Andrea
+      - family-names: Guarino
+        given-names: Adolfo
+      - family-names: Roest
+        given-names: Diederik
+    year: 2013
+    url: "https://arxiv.org/abs/1302.6057"
+  - type: article
+    title: "de Sitter vacua in N=8 supergravity and slow-roll conditions"
+    authors:
+      - family-names: "Dall'Agata"
+        given-names: Gianguido
+      - family-names: Inverso
+        given-names: Gianluca
+    year: 2012
+    url: "https://arxiv.org/abs/1211.3414"

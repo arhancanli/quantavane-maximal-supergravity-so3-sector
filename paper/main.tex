@@ -1,0 +1,489 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm,top=1.9cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}\newcommand{\half}{\tfrac12}\newcommand{\sg}{\sigma}\newcommand{\tb}{\bar\theta}\newcommand{\zb}{\bar\zeta}\newcommand{\cT}{\mathcal T}\newcommand{\cD}{\mathcal D}
+\newcommand{\cj}{Theorem~\ref{ineq}}
+\emergencystretch=1.5em
+\title{\vspace{-8mm}An instability theorem for de Sitter points\\in the $SO(3)\times\Z_2$ sector of four-dimensional maximal supergravity}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, 26 December 2026, version 1.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+It is not known whether maximal supergravity in four dimensions has a stable de Sitter vacuum. We prove, with the help of a computer, that one sector has none. The gauge group is $SO(8)$, $SO(6,2)$ or $SO(4,4)$ with any dyonic parameter, and we consider the critical points of the scalar potential $V$ that are invariant under $SO(3)\times\Z_2$, where the gravitini form $\mathbf3_++\mathbf3_-+\mathbf1_++\mathbf1_-$. Six of the $70$ scalars are invariant; they form three complex fields $t,u,v$ in the upper half-plane. Every such point with $V>0$ has a negative second derivative among these six scalars, so it has a tachyon. For $V=0$ the same holds with one exception, the known flat vacua of $SO(6,2)$. The sector and its superpotential are due to Guarino. For $V>4m^2$, with $m$ the smaller mass of the two singlet gravitini, the tachyon follows from a known condition of $\mathcal N=1$ supergravity. That condition says nothing at some of the known de Sitter points of $SO(4,4)$; they are known to be unstable by direct computation, and the theorem covers them. On the two lines $\re v=0$ and $|v|=1$ the proof is by hand, except that a program expands the closed form of $V$ that it uses. Elsewhere we eliminate $u$ and reduce the statement by hand to an inequality for six real variables that satisfy three equations. This is proved by interval arithmetic, with two programs that use different formulas but share the charts and the lemmas. We also prove by hand a criterion for a negative second derivative that holds for either sign of $V$. The groups $SO(7,1)$ and $SO(5,3)$ and points with less symmetry are not treated. This paper has not been peer reviewed.
+\end{abstract}
+
+\section{What is known, and what is added}
+\subsection{Whose ideas these are}
+The scalar potential of the gauged maximal supergravities in four dimensions is a quadratic function of the embedding tensor \cite{dWST}. For the gauge groups $SO(p,q)$, $p+q=8$, there is a family of theories with a dyonic parameter \cite{DIT,DIM}. De Sitter critical points were found by Hull and Warner \cite{HW} for $SO(4,4)$ and $SO(5,3)$; Dall'Agata and Inverso gave a systematic method that moves the critical point to the origin \cite{DI1}. In the $SO(4,4)$ theories with a dyonic parameter $c$ they then found further de Sitter points for $0\le c<\sqrt2-1$, computed the masses of the scalars there analytically, and showed with them that these points are unstable for every such $c$, with tachyons that become arbitrarily light at the end of the family \cite{DI2}. Kallosh, Linde, Prokushkin and Shmakova \cite{KLPS} studied the tachyons of the known de Sitter solutions with extended supersymmetry. Kodama and Nozawa studied the gaugings of $SL(8,\R)$ type systematically; they determined all vacua for which the origin of the scalar manifold is a critical point, with their masses, and every such point with $V>0$ has a tachyon with $m^2=-2V$ \cite{KN1}. Later they searched the $SO(3)\times SO(3)$-invariant sector of the $SO(4,4)$ and $SO(5,3)$ theories numerically and found no critical points besides the known ones \cite{KN2}. All de Sitter points that we know in maximal supergravity are unstable. We know of no general proof. Borghese, Linares and Roest derived necessary conditions for stability from a part of the mass matrix \cite{BLR}. Bielleman looked for one scalar direction that is tachyonic whenever $V>0$; none of the directions that were tried has this property \cite{Bi}.
+
+\emph{The sector of this paper is not ours.} Truncations of maximal supergravity by a $\Z_2$ and an $SO(3)$ to an $\mathcal N=1$ supergravity with three chiral multiplets were studied by Dibitetto, Guarino and Roest \cite{DGR}. Guarino \cite{G} gives the truncation for all the gauge groups $SO(p,q)_c$ and their contractions that allow it, $8\to\mathbf1_{(+)}+\mathbf1_{(-)}+\mathbf3_{(+)}+\mathbf3_{(-)}$, prints the superpotential for every value of the dyonic parameter $c$, and states that the potential agrees with the one of the embedding tensor. Bobev, Fischbacher and Pilch \cite{BFP} construct the same truncation for the $SO(8)$ theory without a dyonic parameter, find an $\mathcal N=1$ vacuum in it, and list numerically $15$ values of the potential at critical points, all of them anti-de Sitter. Borghese, Guarino and Roest \cite{BGR} follow critical points with an $SO(4)$ symmetry through $SO(8)$, $SO(6,2)$ and $SO(4,4)$ theories; the discrete group that they use contains the same $\Z_2$. On the $SO(4,4)$ side these points have $V>0$; at the end of the chain is the point of \cite{DI2}. In our coordinates they belong to the last row of (\ref{W}) below.
+
+With $\mathcal N=1$ supersymmetry alone the question has the other answer: models with the same three fields, and other superpotentials, do have stable de Sitter points \cite{DD,BDDD}. \emph{For large $V$, however, $\mathcal N=1$ supersymmetry is enough.} A necessary condition for stability is that the scalar partners of the Goldstino are not tachyonic, and their mean mass squared depends on the superpotential only through $V$, the gravitino mass and the direction in which supersymmetry is broken. G\'omez-Reino and Scrucca found this and used it for K\"ahler potentials like the one below \cite{GRS}; Covi, G\'omez-Reino, Gross, Louis, Palma and Scrucca \cite{CGGLPS} give the condition for every $V\ge0$. In our sector it implies a tachyon whenever $V>4m^2$, where $m$ is the smaller mass of the two gravitini $\mathbf1_\pm$; the formulas follow in Section~\ref{res}. This condition does not reach every point with $V>0$ that we know. It says nothing at the points of \cite{DI2} near the end of their family, and nothing at some points of $SO(6,2)$ that we find numerically (Section~\ref{num}). These points were not in doubt: for the points of \cite{DI2} the instability is known for every $c$ from closed formulas for the masses squared that are negative, and at the points of $SO(6,2)$ the masses that we compute show a tachyon. What is added here is a statement about all points of the sector, known or not. The corresponding conditions with more supersymmetry do not decide this: for $\mathcal N=4$ Borghese and Roest treat the cases in which supersymmetry is broken only in the gravity multiplet or only in the vector multiplets \cite{BoR}, and the mean over $36$ directions in \cite{BLR} can be positive for $V>0$. So for $0\le V\le4m^2$ a proof has to use that the superpotential comes from a gauged maximal supergravity. In this paper this enters through equation (\ref{E}), and in Section~\ref{sec:lines} through the explicit formulas (\ref{zz}).
+
+\subsection{The model}
+We follow \cite{G}. The fields $t=\Phi_1$, $u=\Phi_2$, $v=\Phi_3$ lie in the upper half-plane,
+\begin{equation}V=e^K\Bigl[\sum_{I=1}^3K^{I\bar I}|D_IW|^2-3|W|^2\Bigr],\qquad K=-\sum_In_I\log[-i(\Phi_I-\bar\Phi_I)],\quad(n_1,n_2,n_3)=(3,1,3),\label{V}\end{equation}
+\begin{equation}\begin{aligned}W={}&p_1t^3+3p_2\,tv^2+3p_3\,tuv+p_4\,t^3uv^3\\&+c\,\bigl(p_1\,uv^3+3p_2\,t^2uv+3p_3\,t^2v^2+p_4\bigr),\end{aligned}\qquad\begin{array}{l|rrrr}&p_1&p_2&p_3&p_4\\\hline SO(8)&2&2&2&2\\SO(6,2)&-2&2&2&-2\\SO(4,4)&2&2&-2&-2\\SO(4,4)'&-2&2&-2&2\end{array}\label{W}\end{equation}
+with $c\in\R$. The first three rows are in Table~I of \cite{G} (with $g=1$), which gives one choice of signs for each gauge group.
+
+\emph{The last row is not printed there}; it is a second way in which $SO(4,4)$ contains the symmetry, and it needs a justification. The gauging is given by two quadratic forms on the vector representation, $\theta$ and $\xi=c\,\theta$ in our normalisation. Invariance under $SO(3)\times\Z_2$ leaves four eigenvalues of $\theta$, one for each of the two singlets and the two triplets, and up to the factor $2$ these are the numbers $p_1,p_4$ and $p_2,p_3$. The $\Z_2$ acts as $+1$ on one triplet and one singlet and as $-1$ on the others. It is an element of $SL(8,\R)$ that leaves $\theta$ and $\xi$ unchanged, so it is a symmetry of the theory and of $V$, and this is all that we use. For $SO(6,2)$ and for the last row it lies in $SO(p,q)$, but not in the component of the identity: its determinant is $-1$ on each of the two subspaces on which $\theta$ has one sign. For $SO(4,4)$ one triplet and one singlet have $\theta=1$ and the others $\theta=-1$. In the third row the triplet and the singlet with equal parity have the same sign of $\theta$, in the last row they have opposite signs. Up to an overall sign and the exchange of the two parities these are the two possibilities, and among the semisimple groups only $SO(4,4)$ has two. The two are different: at $t=u=v=i$ the six masses do not agree (Section~\ref{num}). This second $\Z_2$ was used before us: it is the generator $\sg_3\otimes(\mathbf1_3\oplus-1)$ in equation (5.3) of Catino, Dall'Agata, Inverso and Zwirner \cite{CDIZ}, who refer to \cite{DI2} for it. For all four rows, also for the last one, we did not rely on the table: the program \texttt{potential\_exact.py} computes the potential of the embedding tensor for these $\theta$ and $\xi$ on the six scalars and compares it with (\ref{V}), (\ref{W}) for all $c$ (Section~\ref{exact}).
+
+The superpotential can be written as
+\begin{equation}W=(t^3+c')\,k_2+3(t+c't^2)\,k_1,\qquad k_1=p_2v^2+p_3uv,\quad k_2=p_1+p_4uv^3,\label{kk}\end{equation}
+with $c'=c$ for $SO(8)$ and $SO(6,2)$ and $c'=-c$ for $SO(4,4)$ and $SO(4,4)'$. The two vector fields that are gauged in the $SO(3)$-invariant sector generate two commuting isometries of the space of $u$ and $v$. For $SO(8)$ and $SO(6,2)$ both generators are compact, for $SO(4,4)$ both are non-compact. For $SO(7,1)$ and $SO(5,3)$ there is one of each kind; then the signs in Theorem~\ref{form} change, and we do not treat these groups.
+
+We put $e=+1$ for $SO(8)$ and $SO(6,2)$ and $e=-1$ for $SO(4,4)$ and $SO(4,4)'$. By the principle of symmetric criticality, a critical point of $V$ as a function of $(t,u,v)$ is a critical point of the full potential of the $70$ scalars, and a negative second derivative in one of these six directions is a tachyon of the full theory if $V\ge0$. Here a tachyon is a scalar with $m^2<0$ for canonically normalised fields; since the kinetic terms are positive, a negative eigenvalue of the matrix of second derivatives in any coordinates at a critical point is the same as a negative $m^2$. For $V<0$ the bound of Breitenlohner and Freedman still allows $m^2\ge\frac34V$ (with $M_{\rm Planck}=1$); for $V\ge0$ negative values are not allowed.
+
+\subsection{Results}\label{res}
+\begin{theorem}[computer-assisted]\label{thm}Let $V$ be the potential (\ref{V}) for one of the four rows of (\ref{W}), and let $c$ be any real number. At every critical point $(t,u,v)$ with $V\ge0$ the matrix of second derivatives of $V$ in the six real variables has a negative eigenvalue, with one exception: $SO(6,2)$ with $c=\pm1$ and $u=v=i$, $t$ arbitrary. There $V=0$, and the matrix has no negative eigenvalue. In particular every critical point with $V>0$ in this sector has a tachyon.\end{theorem}
+The theorem is put together from two statements about different positions of the field $v$.
+\begin{theorem}[computer-assisted]\label{red}Every critical point with $V\ge0$, $\re v\ne0$ and $|v|\ne1$, for the four rows of (\ref{W}) and any $c$, has a negative second derivative in one of the six directions.\end{theorem}
+\begin{theorem}\label{lines}Let $(t,u,v)$ be a critical point with $\re v=0$ or $|v|=1$, for one of the four rows of (\ref{W}) and any $c$.\\
+(a) $SO(4,4)$, both rows: the matrix of second derivatives of $V$ has a negative eigenvalue, for either sign of $V$.\\
+(b) $SO(8)$: $V<0$, or the matrix has a negative eigenvalue.\\
+(c) $SO(6,2)$: if $V\ge0$, then the matrix has a negative eigenvalue, except for $c=\pm1$, $u=v=i$, $t$ arbitrary. There $V=0$, and the matrix has no negative eigenvalue.\end{theorem}
+Theorem~\ref{thm} is Theorem~\ref{red} and Theorem~\ref{lines} together. The proof of Theorem~\ref{lines} (Section~\ref{sec:lines}) is by hand, except for one polynomial identity, the closed form of $V$ in Proposition~\ref{closed}, which a program expands. Theorem~\ref{red} rests on interval arithmetic, so Theorem~\ref{thm} is as good as that computation.
+
+One part of Theorem~\ref{red} can be proved by hand, too. Let
+\begin{equation}N(t,c)=\frac{|c'(t^2+2|t|^2)+2t+\bar t\,|^2+3\,|t^2\bar t+c'|^2}{4\,(\im t)^2\,|c't-1|^2}.\label{N}\end{equation}
+\begin{theorem}\label{crit}Let $(t,u,v)$ be a critical point of $V$ for one of the four rows of (\ref{W}) and any $c$, with $\re v\ne0$ and $|v|\ne1$. If $N(t,c)<4$, then the matrix of second derivatives of $V$ in the six variables has a negative eigenvalue. This holds for either sign of $V$.\end{theorem}
+The proof uses only that the derivatives of $V$ in $u$ and $v$ vanish. For $V<0$ a negative second derivative is not yet an instability. It rests on an exact form of the potential, Theorem~\ref{form}, and the identities that it needs are checked by expansion with integer coefficients. For $c=0$ and $\re t=0$, for example, $4N=1+3(\im t)^4$, and $N<4$ means $(\im t)^4<5$. Critical points with $N\ge4$ and $V<0$ exist in the $SO(8)$ theories; points with $N\ge4$ and $V\ge0$ we found only on the two lines, where Theorem~\ref{lines} applies (Section~\ref{num}).
+
+\emph{The part for large $V$ was known.} Take a critical point with $V>0$ of a potential (\ref{V}) with any superpotential. Let $m_+^2=e^K|W|^2$ be the square of the gravitino mass, and let $f$ be the unit vector along the complex conjugate of $D_IW$, which is not zero. By (2.8) and (2.9) of \cite{CGGLPS}, written for our $K$, the mean of the second derivatives of $V$ in the two real directions $f$ and $if$ is, for canonically normalised fields,
+\[2m_+^2-R\,(3m_+^2+V),\qquad R=2\sum_I\frac{|f_I|^4}{n_I}\ \ge\ \frac2{n_1+n_2+n_3}=\frac27 .\]
+So it is at most $\frac27(4m_+^2-V)$, and for $V>4m_+^2$ there is a tachyon. (For $n_1+n_2+n_3=3$ the same argument excludes every $V>0$ \cite{GRS}.)
+
+In our sector this can be used twice. If the sign of the generator of $\Z_2$ is reversed, the scalars and $V$ stay the same, but the gravitino that is kept is the other one of $\mathbf1_\pm$. In formulas: $V$ is also the potential of the superpotential $W(t,\bar u,\bar v)$, which is holomorphic in $t,-\bar u,-\bar v$, with the same $K$. To see this, take seven variables $t_i,u,v_i$, $i=1,2,3$, and let $\hat W$ be the polynomial that is linear in each of them and that one gets from $W$ if $t^3$, $v^3$, $3tv^2$, $3tuv$, $3t^2uv$, $3t^2v^2$ are replaced by $t_1t_2t_3$, $v_1v_2v_3$ and the sums over $i$ of $t_iv_jv_k$, $t_iuv_i$, $t_jt_kuv_i$, $t_jt_kv_jv_k$ with $\{i,j,k\}=\{1,2,3\}$. For a set $S$ of variables let $M_S$ be $e^K|\hat W|^2$ with the variables in $S$ complex conjugated, at $t_i=t$, $v_i=v$. Since $(z-\bar z)\partial_z\hat W-\hat W=-\hat W|_{z\to\bar z}$ for each variable $z$, we have $V=\sum_IM_{\{I\}}-3M_\emptyset$, with a sum over the seven variables. The claim is $V=\sum_IM_{S+I}-3M_S$ for $S=\{t_1,t_2,t_3\}$, where $S+I$ means that $I$ is added to $S$ or taken out of it; here $M_S=e^K|W(t,\bar u,\bar v)|^2$. The $16$ monomials of $\hat W$, as sets of variables, are the words of the Hamming code of length $7$, so two of them differ in a set $D$ of $0$, $3$, $4$ or $7$ variables. Their product, with its complex conjugate, contributes to $M_S$ a term $X(S\cap D)$ with $X(A)=X(D\setminus A)$, and so to the sum
+\[(4-|D|)\,X(S\cap D)+\sum_{I\in D}X\bigl((S\cap D)+I\bigr).\]
+For $|D|=3$ this is the sum of $X$ over all four pairs $\{A,D\setminus A\}$; for $|D|=4$ it is the sum over the four pairs with $|A|$ odd, because $|S\cap D|$ is even; for $|D|=7$ the two monomials are complementary, the product of their coefficients is $c\,p_i^2=4c$ for all eight such pairs, and $S$ only permutes the pairs. So the sum is the same as for $S=\emptyset$.
+
+Hence the condition holds with $m_-^2=e^K|W(t,\bar u,\bar v)|^2$ in place of $m_+^2$, too, and \emph{every critical point with $V>4\min(m_+^2,m_-^2)$ has a tachyon} among the six scalars, for the four rows of (\ref{W}), also if $\re v=0$ or $|v|=1$. For $V>0$ Theorem~\ref{thm} adds the range $V\le4\min(m_+^2,m_-^2)$. The same count holds if $S$ is one of the six sets $\{t_i,v_j,v_k\}$, $\{t_i,u,v_i\}$. So the six gravitini in the triplets give conditions of this kind, too, but in a larger sector, with $14$ scalars, where the seven variables are independent; then the tachyon need not be one of our six scalars. We do not use this.
+
+\cj{} is an inequality for six real variables that satisfy three equations; five of the variables are bounded by hand (Section~\ref{dom}). Theorem~\ref{red} follows from it by hand (Section~\ref{sec:t}). The inequality itself is proved by interval arithmetic (Section~\ref{run}). The part by hand is: Theorem~\ref{lines} up to the identity named above, Theorem~\ref{crit}, the reduction, and the bounds of the variables, whose constants are evaluated by a program; the part by computer is \cj{}.
+
+\emph{What the theorem says about points that are known.} At the points with $V>0$, $\re v\ne0$ and $|v|\ne1$ that we found, all of $SO(6,2)$, the known condition already shows the tachyon. On the two lines this is not so. We evaluated the mean above, with the actual direction $f$ and with both masses $m_\pm$. It is positive, so that the condition says nothing, at the points of \cite{DI2} for $c$ from about $0.357$ to the end $\sqrt2-1=0.414\ldots$ of their family, at related points of $SO(4,4)$ for $c$ up to about $0.515$, and at points of $SO(6,2)$ on $|v|=1$ for $c$ below about $0.795$, down to the end of that family near $0.767$ (for $SO(4,4)$ by hand, for $SO(6,2)$ numerically, Section~\ref{num}). At all these points Theorem~\ref{lines} gives a negative second derivative. For the points of \cite{DI2} this was known: the masses were computed there analytically, and two of the squares, (3.12) and (3.13) there, are negative for every $c$ of the family. At the other points the masses that we compute show tachyons, too. So the theorem does not make a known point unstable that was thought to be stable. What it adds is that no further point of the sector with $V>0$ can be stable; for this the masses need not be computed at any single point.
+
+\emph{In words.} Take one of these theories, and suppose that a vacuum with positive energy keeps the symmetry $SO(3)\times\Z_2$. Then there is a direction among the six invariant scalars in which the potential falls, and the vacuum is unstable in the classical theory. So a stable de Sitter vacuum of these theories, if there is one, is not invariant under such an $SO(3)\times\Z_2$. The theorem gives no lower bound for the size of the negative mass squared, and it says nothing about quantum corrections.
+
+\subsection{What is not covered, and where the statements are empty or special}\label{not}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{The two parts are not equally sure.} Theorem~\ref{lines} can be checked with pencil and paper once Proposition~\ref{closed} is granted. Theorem~\ref{red} needs the two interval programs and their runs (Section~\ref{run}). The division is not only technical: all points of $SO(4,4)$ with $V>0$ that we find in the sector lie on the two lines, among them the point with symmetry $SO(4)\times SO(4)$ and the points of \cite{DI2}.
+\item \emph{The case $V=0$.} The exception in Theorem~\ref{thm} is the known family of vacua with $V=0$ and without a negative mass squared of $SO(6,2)$ with $c=1$ \cite{DI1,CDIZ}. In our coordinates $W=-4(t+1)^3$ there for $u=v=i$ and every $t$. We look only at six scalars; that no other scalar is tachyonic we take from Section 4.2 of \cite{CDIZ}: our $SO(3)$ permutes the three planes on which the moduli there act, so at our points the three moduli $x_i$ are equal. Then $\mu_1=\mu_2=\mu_3=0$ in (4.26) to (4.28), and by (4.24) and (4.25) every mass squared is a multiple $\ge0$ of $\mu_4^2>0$. In other directions of the moduli space, outside our sector, tachyons do appear \cite{DI1,CDIZ}. At some values of $t$ the matrix has more zero eigenvalues than the two of $t$ (Lemma~\ref{exc}). For $\re t=0$ the next order is negative: on the line $\re v=0$, with $u$ at its minimum, (\ref{J1}) gives $V=-12\,T_3\,x_2^4+O(x_2^6)$ in the notation of Section~\ref{sec:lines}. So these points are critical points without a negative second derivative, but not local minima of $V$. This fits what is known: for $\re t=0$ the symmetry is $SO(6)\times SO(2)$, and there $36$ massless scalars are not Goldstone bosons, while the moduli space has only dimension six; and by the formulas of \cite{CDIZ} there are vacua with $V=0$ and three different $x_i$, arbitrarily near, that have a tachyon. For the other values of $t$ we say nothing about higher orders.
+\item \emph{Other gauge groups.} $SO(7,1)$, $SO(5,3)$ and the contractions $ISO(p,q)$ are not treated. In the $SO(7,1)$ theories, $p=(2,2,2,-2)$ in (\ref{W}), there are critical points with $\re v\ne0$ and $V<0$ in this sector, and three of them are known. Two are invariant under $G_2$ and have $t=u=v$; they belong to the classification of Borghese, Guarino and Roest \cite{BGR2}. The third is $t=ic$, $u=e^{i\pi/4}$, $v=e^{3i\pi/4}$ for $c>0$, with $D_IW=0$ and $V=-3(1+c^4)/c$. Guarino gives this position in Section IV of \cite{G}, as the vacuum with $\mathcal N=4$ supersymmetry of Gallerati, Samtleben and Trigiante. Its six masses, $m^2L^2=-2,0,0,4,4,10$ with $L^2=-3/V$ (computed numerically for $c=0.2$ and $0.7$), fit this; the $70$ values of $m^2L^2$ there are $10$ (once), $4$ (ten times), $-2$ ($11$ times) and $0$ ($48$ times) \cite[(4.24)]{GST}. We did not compute the other $64$ masses. For $SO(7,1)$ and $SO(5,3)$ we know no critical point with $V>0$ and $\re v\ne0$, but we have no proof that there is none.
+\item \emph{Other symmetry.} We say nothing about critical points that are invariant under this $SO(3)$ but not under the $\Z_2$, about other $SO(3)$ subgroups, or about points without symmetry.
+\item \emph{Size.} There is no bound of the form $m^2\le-\mathrm{const}\cdot V$: by \cite{DI2} it would be false.
+\item \emph{Empty cases.} For $SO(8)$ we know no critical point at all in this sector with $V>0$, so for $SO(8)$ the statement about $V>0$ may be empty. For $SO(4,4)$ we know none off the two lines, so Theorem~\ref{red} may be empty there. For $SO(6,2)$ we find points with $V>0$ numerically, off the lines and on them (Section~\ref{num}). Kodama and Nozawa wrote in 2015 that no de Sitter points had been found for gauge groups other than $SO(4,4)$ and $SO(5,3)$ \cite{KN2}. We do not know whether the points of $SO(6,2)$ have been described since then.
+\end{itemize}
+
+\section{The three-label form of the potential}\label{sec:form}
+Let $w_1,w_2,w_3$ be the cubic polynomials
+\begin{equation}w_1=3(c't^2+t),\qquad w_2=\tfrac32(t-c')(t^2-1),\qquad w_3=-\tfrac32(t+c')(t^2+1);\label{w}\end{equation}
+for $SO(6,2)$ and $SO(4,4)'$ the names $w_2$ and $w_3$ are exchanged. Their sum is zero. Let $w_a(x,y,z)$ also denote the symmetric polynomial, linear in each variable, with $w_a(t,t,t)=w_a(t)$, and
+\[A_a=\frac{w_a(t,t,t)}{(\im t)^{3/2}},\qquad b_a=\frac{w_a(t,t,\bar t)}{(\im t)^{3/2}},\qquad\sg=\frac{i(c't-1)}{(\im t)^{1/2}}\ne0 .\]
+From now on we use units in which $\sg=1$: we divide $b_a$ by $\sg$ and $A_a$ by $\sg^2/\bar\sg$. Then
+\begin{equation}A_a(\bar b_a+1)=(b_a+1)(b_a-2),\qquad|A_a|=|b_a-2|\qquad(a=1,2,3).\label{R2}\end{equation}
+Indices are taken modulo $3$, and in formulas with $a,b,c$ these are the three labels in cyclic order. Define
+\begin{equation}\begin{gathered}N=\tfrac16\sum_a|b_a|^2,\qquad v_a=1+\re b_a,\qquad n_a=2N-\half|b_a|^2,\\Z_a=4n_a+2v_a,\qquad H_a=2(N+2)-6v_a .\end{gathered}\label{lab}\end{equation}
+This $N$ is (\ref{N}). The position of $v$ enters through three numbers with sum $1$,
+\begin{equation}\chi_1=-\Bigl(\frac{\re v}{\im v}\Bigr)^2,\qquad\chi_2=-\Bigl(\frac{|v|^2-1}{2\im v}\Bigr)^2,\qquad\chi_3=\Bigl(\frac{|v|^2+1}{2\im v}\Bigr)^2 .\label{chi}\end{equation}
+Finally let
+\begin{equation}l_a=H_a-\chi_bZ_c-\chi_cZ_b,\qquad h=\sum_a\chi_aH_a,\qquad D=\sum_a\chi_al_a^2 .\label{D}\end{equation}
+\begin{theorem}\label{form}For fixed $t$ and $v$ the potential is an affine function on the hyperboloid $U_0^2-U_1^2-U_2^2=1$ on which $u$ lives: there are real numbers $X_i(t,v)$ with
+\[V=\frac{|\sg|^2}6\Bigl[e\,(h-4N-8)+X_0\frac{1+|u|^2}{2\im u}+X_1\frac{\re u}{\im u}+X_2\frac{|u|^2-1}{2\im u}\Bigr],\qquad X_0^2-X_1^2-X_2^2=D .\]
+So, if $D>0$, the only critical value of $V$ as a function of $u$ is $\frac16|\sg|^2[e(h-4N-8)\pm\sqrt D\,]$, with the sign of $X_0$.\end{theorem}
+\begin{proof}$W$ is affine in $u$, and $e^{K}|W|^2$ and $e^KK^{I\bar I}|D_IW|^2$ are quadratic in $(u,1)$ and $(\bar u,1)$ and divided by $\im u$. This gives the form of $V$. The two statements, for the constant term and for $D$, are identities between polynomials with integer coefficients in $c,\re t,\im t,\re v,\im v$ after multiplication by powers of $\im t$ and $\im v$. The program \texttt{expansion.py} expands both sides.\end{proof}
+Behind this there is a structure that we only mention. The two commuting generators span a plane $\cD$ that carries three linear functions with sum zero, the weights; $w_a$ is the weight number $a$ of the gauging, and $\chi_a$ says how the point $v$ lies with respect to the axis $a$. The three labels enter symmetrically, although $u$ and $v$ do not.
+
+\paragraph{Two complex numbers.} Let $m_a=1,\omega,\omega^2$ with $\omega=e^{2\pi i/3}$. Since $\sum b_a=0$ there are unique $\theta,\xi\in\C$ with $b_a=2\re(\bar m_a\theta)+2i\im(\bar m_a\xi)$. Put
+\[j=\re\theta\bar\xi,\quad Q=j^2+|\theta|^2,\quad q=16j^2+4|\theta|^2-1,\quad\rho=(N-1)^2-36Q,\quad g=\xi^2-\theta^2,\]
+\[\mu=\bar g^2-4\theta\bar g-32\theta^2-12N\tb+6g,\qquad\zeta=\sum_a\chi_a\bar m_a,\qquad\chi_a=\tfrac13(1+2\re m_a\zeta).\]
+\begin{lemma}\label{alg}$N=|\theta|^2+|\xi|^2$, $|g|^2=N^2-4j^2$, $v_a=1+2\re\bar m_a\theta$, $n_a=N+\re m_ag$, $h=2(N-1)-12\re\theta\zeta$, and
+\begin{equation}2\re\theta g=N+1-8j^2-4|\theta|^2 ,\label{E}\end{equation}
+\begin{equation}D=h^2+\tfrac83F,\qquad F=q\,(\re\zeta^3-1)+\rho\,(|\zeta|^2-1)+\re\mu(\zeta^2-\zb).\label{F}\end{equation}
+\end{lemma}
+\begin{proof}The first five formulas follow from the definitions. (\ref{E}) and (\ref{F}) are polynomial identities; (\ref{F}) holds modulo (\ref{E}). \texttt{expansion.py} expands them.\end{proof}
+Equation (\ref{E}) is the condition $\sum_aA_a=0$ for the numbers $A_a$ given by (\ref{R2}). It is the one place where the theory is more than an $\mathcal N=1$ model.
+
+\section{Proof of Theorem~\ref{crit}}\label{sec:crit}
+Let $(t,u,v)$ be a critical point with $\re v\ne0$, $|v|\ne1$, and suppose that the matrix of second derivatives has no negative eigenvalue. We show $N\ge4$.
+
+\emph{The field $u$.} From now on $X$ stands for $(X_0,-X_1,-X_2)$ with the $X_i$ of Theorem~\ref{form}, so that the part of $V$ that depends on $u$ is the Lorentzian product $X\cdot U$ with the position $U$ of $u$ on the hyperboloid. At a critical point $X$ must be proportional to $U$. So $X=0$ or $D>0$. If $D>0$ and $X_0<0$, then $V$ has a maximum in $u$ and two negative second derivatives. So $X_0>0$ or $X=0$. We write $s=\sqrt D$ and
+\[\hat V=\frac{|\sg|^2}6\bigl[e(h-4N-8)+s\bigr].\]
+
+\emph{The field $v$, case $D>0$.} Near the critical point $\hat V(t,v)$ is the minimum of $V$ over $u$. Its second derivatives form the Schur complement of the block of $u$, so they too have no negative eigenvalue. The numbers $\re v/\im v$ and $(|v|^2-1)/2\im v$ are coordinates of the $v$-plane; $\chi_1$ and $\chi_2$ are minus their squares, and $\zeta$ is an affine function of $(\chi_1,\chi_2)$. Hence $\zeta$ is a local coordinate where both numbers are different from $0$. In this coordinate $h$ is affine. The first derivatives of $e h+\sqrt D$ vanish, so $D_i=-2esh_i$, and
+\begin{equation}s\,(eh+\sqrt D)_{ij}=\half D_{ij}-\frac{D_iD_j}{4D}=\half D_{ij}-h_ih_j=\half(D-h^2)_{ij}=\tfrac43F_{ij}.\label{hess}\end{equation}
+The second derivative of $F$ in the direction $\delta\in\C$ is $2\rho|\delta|^2+2\re(\mu+3q\zeta)\delta^2$. So
+\begin{equation}\rho\ \ge\ |\mu+3q\zeta|\ \ge\ 0 .\label{disc}\end{equation}
+
+\emph{The case $X=0$.} Now $V$ does not depend on $u$ at the given $(t,v)$. If a mixed derivative $\partial_u\partial_iV=\partial_iX\cdot\partial_uU$ were not zero, there would be a negative eigenvalue, because the block of $u$ vanishes. So $\partial_iX=\lambda_iU$ for every direction $i$ of $v$ and $t$. For the directions of $v$, $V_i=0$ gives $\lambda_i=-eh_i$. Therefore $D=X\cdot X$ has $D_i=0$ and $\half D_{ij}=\lambda_i\lambda_j=h_ih_j$, so $F_{ij}=0$. This is $\rho=0=\mu+3q\zeta$, and (\ref{disc}) holds here, too.
+
+\emph{The field $t$.} It remains to use $\rho\ge0$.
+\begin{lemma}\label{four}If (\ref{E}) holds and $\rho\ge0$, then $N\ge4$.\end{lemma}
+\begin{proof}Let $a=|\theta|$, so $Q\ge a^2$. By (\ref{E}) and $|g|\le N$
+\begin{equation}(1-2a)N\le8j^2+4a^2-1=8Q-4a^2-1 .\label{half}\end{equation}
+$\rho\ge0$ means $|N-1|\ge6\sqrt Q$. If $N-1\le-6\sqrt Q$, then $Q\le\frac1{36}$ and $a\le\frac16$, and (\ref{half}) gives $N<0$, which is impossible. So $N\ge1+6\sqrt Q$. If $a\ge\half$, then $N\ge4$. If $a=\half-d$ with $d>0$, then (\ref{half}) gives $2d(1+6\sqrt Q)\le8Q-2+4d-4d^2$, that is
+\[8Q-12d\sqrt Q-2+2d-4d^2\ge0,\qquad\sqrt Q\ge\tfrac1{16}\bigl[12d+\sqrt{64-64d+272d^2}\,\bigr]\ge\half,\]
+because $64-64d+272d^2-(8-12d)^2=128d+128d^2\ge0$. So again $N\ge4$.\end{proof}
+This proves Theorem~\ref{crit}.\qed
+
+\section{The lines $\re v=0$ and $|v|=1$}\label{sec:lines}
+We prove Theorem~\ref{lines}. Theorem~\ref{form} with the definitions before it is needed, and the argument with the Schur complement of the last section. Letters that are defined in this section are used only here.
+\subsection{The potential with all signs}
+For a point $z$ of the upper half-plane the numbers $\re z/\im z$, $(|z|^2-1)/2\im z$ and $(|z|^2+1)/2\im z$ are coordinates on a hyperboloid: the square of the third is $1$ plus the squares of the other two. We call them $T_1,T_2,T_3$ for $z=t$, $x_1,x_2,x_3$ for $z=v$, and $U_1,U_2,U_0$ for $z=u$. So $\chi_1=-x_1^2$, $\chi_2=-x_2^2$, $\chi_3=x_3^2$. The pair $(x_1,x_2)$ is a coordinate system of the whole $v$-plane, the two lines are $x_1=0$ and $x_2=0$, and they meet in $v=i$. Let
+\[\gamma_1=\frac{2c'}{1+c^2},\qquad\gamma_2=\frac{1-c^2}{1+c^2},\qquad\gamma_1^2+\gamma_2^2=1,\qquad P=T_3^3+\gamma_2T_2^3+\gamma_1T_1^3 .\]
+We multiply the numbers $v_a,n_a,H_a,Z_a,l_a,h$ of Section~\ref{sec:form} by $|\sg|^2/(1+c^2)=T_3-\gamma_2T_2-\gamma_1T_1>0$, we multiply $D$ by the square of this, and we keep the names. Let $A,B,G$ be the labels that belong to the three cubics $3(c't^2+t)$, $\frac32(t-c')(t^2-1)$, $-\frac32(t+c')(t^2+1)$. Then
+\begin{equation}\begin{gathered}v_A=-3\gamma_1T_1,\qquad v_B=-3\gamma_2T_2,\qquad v_G=3T_3,\qquad H_a=6(P-v_a),\qquad Z_a=6z_a,\\
+z_A=P+3T_2T_3(T_2+\gamma_2T_3),\quad z_B=P+3T_1T_3(T_1+\gamma_1T_3),\quad z_G=P-3T_1T_2(\gamma_2T_1+\gamma_1T_2),\end{gathered}\label{zz}\end{equation}
+and $N+2$ becomes $3P$, so $P>0$. This can be checked by hand: with $\phi=t^2\bar t+c'$ and $\psi=2t+\bar t+c'(t^2+2|t|^2)$ the numbers $b_A,b_B,b_G$, before the division by $\sg$, are $\psi$, $\half(3\phi-\psi)$, $-\half(3\phi+\psi)$, divided by $(\im t)^{3/2}$. So $(1+c^2)(\im t)^3$ times $n_A,n_B,n_G$ is $\frac32|\phi|^2$, $\frac38|\phi+\psi|^2$, $\frac38|\phi-\psi|^2$. The labels $(1,2,3)$ are $(A,B,G)$ for $SO(8)$ and $SO(4,4)$, and $(A,G,B)$ for $SO(6,2)$ and $SO(4,4)'$.
+\begin{proposition}\label{closed}For the four rows of (\ref{W}), all real $c$ and all $t,u,v$
+\begin{equation}\frac V{1+c^2}=\tfrac16\bigl[e\,(h-12P)+x_3l_3\,U_0-e\,x_1l_1\,U_1-x_2l_2\,U_2\bigr].\label{cl}\end{equation}\end{proposition}
+\begin{proof}Multiplied by powers of the imaginary parts, both sides are polynomials with integer coefficients in $c$ and the six real fields. The program \texttt{lines\_exact.py} expands them and finds the same $213$ terms for each row; it also expands (\ref{zz}). The expansion was also done once by hand, with the same result; we do not print it, and we count this step as done by program.\end{proof}
+Theorem~\ref{form} gives only the combination $D$ of the $X_i$; here each $X_i$ is given, with its sign. The sign of $X_0=x_3l_3$ is the sign of $l_3$, and this decides the case of $SO(4,4)$. Since $h$ and the $l_a$ depend on $x_1^2$ and $x_2^2$ only, (\ref{cl}) shows two reflections at fixed $t$: $V$ does not change if $(x_1,U_1)$ or $(x_2,U_2)$ change their signs, that is, under $(u,v)\mapsto(-\bar u,-\bar v)$ and $(u,v)\mapsto(1/\bar u,1/\bar v)$. The two lines are the points $v$ that these reflections fix. For $SO(7,1)$ and $SO(5,3)$ the second reflection is not a symmetry.
+
+From now on $x_b=0$ is the line on which the point lies, $b\in\{1,2\}$, and $a$ is the other one of $1,2$. On the line $\re v=0$ we have $b=A$. On the line $|v|=1$ we have $b=B$ for $SO(8)$ and $SO(4,4)$, and $b=G$ for $SO(6,2)$ and $SO(4,4)'$.
+\begin{lemma}\label{zpos}$Z_b>0$ for the label $b$ of a line.\end{lemma}
+\begin{proof}In (\ref{lab}) $n_a=\frac16|b_b-b_c|^2\ge0$, because $\sum_ab_a=0$. \emph{$b=G$.} $z_G=T_3^3+\re[(\gamma_1+i\gamma_2)(T_1+iT_2)^3]\ge T_3^3-(T_1^2+T_2^2)^{3/2}>0$. \emph{$b=A$.} We have $2z_A=(1+\gamma_2)(T_3+T_2)^3+(1-\gamma_2)(T_3-T_2)^3+2\gamma_1T_1^3$. This is positive if $\gamma_1T_1\ge0$. If $\gamma_1T_1<0$, then $v_A>0$ and $Z_A=4n_A+2v_A>0$. \emph{$b=B$.} The same with $1$ and $2$ exchanged.\end{proof}
+\begin{lemma}\label{Pcrit}As a function of $t$, $P$ has the only critical point $t=i$. There $P=1$, $H_A=H_B=6$, $H_G=-12$ and $Z_A=Z_B=Z_G=6$.\end{lemma}
+\begin{proof}With a Lagrange multiplier for $T_3^2-T_1^2-T_2^2=1$ the conditions are $\gamma_1T_1^2=-\mu T_1$, $\gamma_2T_2^2=-\mu T_2$, $T_3^2=\mu T_3$. So $\mu=T_3$. If $T_1\ne0$, then $|\gamma_1T_1|=T_3>|T_1|$, which is impossible. In the same way $T_2=0$.\end{proof}
+
+\subsection{Proof of Theorem~\ref{lines}}\label{sec:linesproof}
+Take a critical point with $x_b=0$ and suppose that the matrix of second derivatives of $V$ has no negative eigenvalue. We show that this is impossible for $e=-1$, that $V<0$ for $SO(8)$, and that for $SO(6,2)$ either $V<0$ or the point is the exception. If a diagonal entry of a matrix without negative eigenvalues is $0$, then its whole row is $0$; this is used in Steps 1 and 3.
+
+As in the last section let $X=(X_0,-X_1,-X_2)=(x_3l_3,\,e\,x_1l_1,\,x_2l_2)$, and let $V_\ast=V/(1+c^2)$. Then $6V_\ast=e(h-12P)+X\cdot U$ with the Lorentzian product, $D=X\cdot X$, and at a critical point $X$ is a multiple of $U$.
+
+\emph{Step 1: $X\ne0$.} Suppose $X=0$. Then the block of $u$ vanishes. So all mixed derivatives $\partial_iX\cdot\partial_uU$ vanish, and $\partial_iX=\lambda_iU$ for every direction $i$ of $t$ and $v$.
+
+\emph{Let $x_a\ne0$.} Then $l_a=l_3=0$. Along the line $l_3=H_3+x_a^2Z_b$ and $l_a=H_a-(1+x_a^2)Z_b$. So $\partial_{x_a}X$ has the components $2x_aZ_b\,x_3$ in the direction $0$, $\pm2x_aZ_b\,x_a$ in the direction $a$ and $0$ in the direction $b$. Since $x_3^2-x_a^2=1$, it is $2x_aZ_b$ times a point of the hyperboloid, and this point is $U$. The first derivative of $6V_\ast$ in $x_a$ is $-2x_ae(H_a-H_3)+2x_aZ_b=0$, so $Z_b=e(H_a-H_3)$. But $l_a=l_3=0$ gives $H_a-H_3=(1+2x_a^2)Z_b$. With $Z_b>0$ this is $e(1+2x_a^2)=1$, which is impossible.
+
+\emph{Let $x_a=0$,} so $v=i$, $X=(H_3,0,0)$ and $H_3=0$. For the directions of $t$, $\partial_iX=(\partial_iH_3,0,0)$. Suppose that one of these two numbers is not $0$. Then $U=(1,0,0)$, and $(1+e)H_3-12eP$ is critical as a function of $t$. For $e=-1$ this means $t=i$ by Lemma~\ref{Pcrit}, but there $H_3\ne0$. For $e=1$ it is $-12v_3$. For $SO(8)$, $v_3=3T_3$ is critical only at $t=i$, where $H_3=-12$. For $SO(6,2)$, $v_3=-3\gamma_2T_2$ has no critical point if $\gamma_2\ne0$, and if $\gamma_2=0$, then $H_3=6P>0$. Suppose now that both numbers are $0$. Then the first derivatives of $V$ in $t$ give $\partial_iP=0$, so $t=i$, and again $H_3\ne0$. This proves Step 1.
+
+\emph{Step 2: $l_3>0$.} So $X=\pm\sqrt D\,U$ with $D>0$. With the lower sign $V$ would have a maximum in $u$. So $X_0>0$, that is, $l_3>0$. We write $s=\sqrt D$. Near the point let
+\[\hat V(t,v)=\tfrac16(J-12eP),\qquad J=eh+s ,\]
+be the minimum of $V_\ast$ over $u$. It is critical, and as in the last section its second derivatives have no negative eigenvalue.
+
+\emph{Step 3: the direction along the line, $x_a\ne0$.} We write $\chi=\chi_a=-x_a^2<0$, so $\chi_3=1-\chi$, and $\Delta=H_a-H_3$, $\Sigma=H_a+H_3$,
+\[\Lambda=H_a^2+H_3^2+Z_b^2-2H_aH_3-2H_aZ_b-2H_3Z_b .\]
+On the line $D-h^2=\chi(1-\chi)\Lambda$. With $s=J-eh$ this is
+\begin{equation}J^2-2eJh=\chi(1-\chi)\Lambda .\label{J1}\end{equation}
+Since $x_a\ne0$, we can use $\chi$ as a coordinate along the line, with $t$ fixed. At our point $J'=0$ and $h'=\Delta$. The first and the second derivative of (\ref{J1}) give
+\begin{equation}-2eJ\Delta=(1-2\chi)\Lambda,\qquad s\,J''=-\Lambda .\label{J2}\end{equation}
+So $\Lambda\le0$. We write $\beta=1-2\chi=1+2x_a^2>1$.
+
+\emph{Case $\Lambda\ne0$.} Then $J\ne0$. Let $y=e\Lambda/J$. By (\ref{J2}) $\beta=-2\Delta/y$, and (\ref{J1}) becomes $y^2+4\Sigma y+4Z_b(2\Sigma-Z_b)=0$. This has the two solutions $y=-2Z_b$ and $y=-2Y$ with $Y=2\Sigma-Z_b$, and one finds:
+\begin{equation}\begin{array}{lllll}\text{type I:}&\Delta=\beta Z_b,&\Lambda=-2eJZ_b,&l_a=l_3=es,&es=\half(\Sigma-Z_b);\\[2pt]\text{type II:}&\Delta=\beta Y,&\Lambda=-2eJY,&l_3=(2\beta-1)\,es,&es=\half(\Sigma-Y).\end{array}\label{types}\end{equation}
+For $e=-1$ both types have $l_3<0$, against Step 2.
+
+\emph{Case $\Lambda=0$.} By (\ref{J1}) and (\ref{J2}) $J=0$ or $\Delta=0$. Suppose $J\ne0$. Then $\Delta=0$, so $h=H_a=H_3$, $J=2eh$ and $s=eh$, and $\Lambda=Z_b^2-4H_3Z_b=0$ gives $h=\frac14Z_b>0$. So $e=1$ and $6V_\ast=\half Z_b-12P$. By (\ref{lab}) this is $-(|b_b|^2-\re b_b+7)$ times a positive number, so $V<0$. Suppose $J=0$. For $e=1$ then $V_\ast=-2P<0$. For $e=-1$ we have $s=h>0$, and near the point
+\[J=-h+\sqrt{h^2+\chi(1-\chi)\Lambda}\]
+with $\Lambda=0$ at the given $t$ for every $\chi$. So $J''=0$, and the mixed derivatives of $\hat V$ in $\chi$ and in the directions $i$ of $t$ vanish. They are $\frac1{12}\,\partial_\chi[\chi(1-\chi)/h]\;\partial_i\Lambda$. If both $\partial_i\Lambda$ were $0$, then the first derivatives of $\hat V$ would give $\partial_iP=0$, so $t=i$; but there $\Lambda=432$ or $-108$, by Lemma~\ref{Pcrit}. So $\partial_\chi[\chi(1-\chi)/h]=0$. With $h=H_3+\chi\Delta$ this is
+\[H_3\,(1+2x_a^2)=x_a^4\,\Delta<x_a^2H_3 ,\]
+where the inequality is $h=H_3-x_a^2\Delta>0$. So $H_3<0$. But $4H_3Z_b=(H_a-H_3-Z_b)^2-\Lambda\ge0$, a contradiction.
+
+So for $e=-1$ only $v=i$ is left. For $e=1$ and $V\ge0$, $v\ne i$, the point is of type I or type II with $\beta>1$.
+
+\emph{Step 4: $v=i$.} Now $l_3=H_3=s>0$ and $6\hat V=(1+e)H_3-12eP$ along $v=i$. \emph{Let $e=-1$.} Then $\hat V=2P$, so $t=i$ by Lemma~\ref{Pcrit}. For $SO(4,4)$ there $H_3=H_G=-12$, against $l_3>0$. For $SO(4,4)'$ we have $H_3=H_B=6$. We go in the direction $x_2=x$ with $x_1=0$, $t=i$: $h=6+18x^2$ and $D=36\,(1-6x^2-3x^4)$, so $\hat V=2-6x^2+O(x^4)$, a negative second derivative. This finishes the proof of (a). \emph{Let $e=1$.} Then $\hat V=-2v_3$. For $SO(8)$ this is $-6T_3<0$. For $SO(6,2)$ it is $6\gamma_2T_2$, which is critical in $t$ only if $\gamma_2=0$. Then $c=\pm1$, $V=0$, $U=(1,0,0)$ and $u=v=i$. This is the exception.
+
+\emph{Step 5: $e=1$, $v\ne i$, $V\ge0$.} Let $z=\frac16Z_b$ for type I and $z=\frac16Y$ for type II. By (\ref{types}) $\beta=(v_3-v_a)/z$, and $J=h+s=\Sigma-3z(\beta^2+1)$ with $\Sigma=6(2P-v_a-v_3)$. So $6V_\ast=J-12P$ becomes
+\begin{equation}V_\ast=-\half\Bigl[z+\frac{(v_3-v_a)^2}z+2(v_a+v_3)\Bigr]=-\frac{(z+v_a+v_3)^2-4v_av_3}{2z} .\label{V3}\end{equation}
+\emph{If $z>0$, then $v_a\le0$ and $v_3\le0$.} For $V\ge0$ gives $(z+v_a+v_3)^2\le4v_av_3$. So $v_av_3\ge0$, and if both were $\ge0$, the left side would be larger than $(v_a+v_3)^2\ge4v_av_3$.
+
+For $SO(8)$ we have $v_3=v_G=3T_3>0$. For $SO(6,2)$ and $b=A$ we have $v_a=v_G>0$. So for $z>0$ only $SO(6,2)$ with $b=G$, $a=A$, $3=B$ is left, with $\gamma_1T_1\ge0$ and $\gamma_2T_2\ge0$.
+
+\emph{Type II.} $J=6V_\ast+12P>0$. If $Y<0$, then $\Lambda=-2JY>0$, against Step 3. So $Y>0$, and we are in the case that is left. There
+\[\tfrac16Y=4P-2(v_A+v_B)-z_G=3\bigl[T_3^3+(\gamma_1T_1+\gamma_2T_2)(T_1^2+T_2^2+2)\bigr]\ge3T_3^3 ,\]
+but $\beta>1$ gives $\frac16Y<v_B-v_A=3(\gamma_1T_1-\gamma_2T_2)\le3\,(T_1^2+T_2^2)^{1/2}<3T_3\le3T_3^3$, a contradiction.
+
+\emph{Type I.} $z=\frac16Z_b>0$ by Lemma~\ref{zpos}, and the case that is left is excluded by the next lemma.
+\begin{lemma}\label{typeI}For $SO(6,2)$ and $|v|=1$, $v\ne i$, there is no critical point of type I, for either sign of $V$.\end{lemma}
+\begin{proof}Suppose there is one. The two solutions $-2Z_b$, $-2Y$ are different, because $Y-Z_b=2(\Sigma-Z_b)=\pm4s\ne0$. Since $J''=-\Lambda/s\ne0$, for $t'$ near $t$ there is one critical point of $\hat V(t',\cdot)$ on the line near ours, and it is again of type I. There $\hat V$ is the function (\ref{V3}) of $t'$ with $z=z_G$, and its derivative vanishes at $t$. This is
+\begin{equation}(\beta^2-1)\,dz_G=2(\beta+1)\,dv_B-2(\beta-1)\,dv_A .\label{dz}\end{equation}
+Let $w=T_1+iT_2$, $R=|w|$, $\gamma=\gamma_1+i\gamma_2$, $\nu=\gamma w$, $p=\re\nu$, $d=\re\nu^2=2p^2-R^2$ and $k=\beta^2-1>0$. Then $z_G=T_3^3+\re\gamma w^3$ and $v_B-v_A=3p$, so
+\begin{equation}\beta z_G=3p .\label{bz}\end{equation}
+With $T_3\,dT_3=\re\bar w\,dw$ we have $dz_G=3\re[(T_3\bar w+\gamma w^2)\,dw]$, and the right side of (\ref{dz}) is $6\re[(\beta\gamma-\bar\gamma)\,dw]$. So $k(T_3\bar w+\gamma w^2)=2\beta\gamma-2\bar\gamma$. Multiplied by $\gamma$ this is
+\begin{equation}\gamma^2\,(2\beta-kT_3\bar\nu)=2+k\nu^2 .\label{gg}\end{equation}
+
+\emph{A bound for $\beta$.} From (\ref{bz}) $p>0$, so $R>0$. Since $(1+R^2)^3>(R^3+\frac32R)^2$, we have $z_G\ge T_3^3-R^3>\frac32R$. So $\beta<2p/R$, and
+\begin{equation}k<\frac{4p^2}{R^2}-1=1+\frac{2d}{R^2} .\label{kb}\end{equation}
+
+\emph{The absolute value of (\ref{gg}).} With $\beta^2=1+k$ and $T_3^2=1+R^2$,
+\[|2\beta-kT_3\bar\nu|^2-|2+k\nu^2|^2=k\,(\mathcal Q-4\beta T_3p),\qquad\mathcal Q=4-4d+kR^2 .\]
+So $\mathcal Q=4\beta T_3p>0$ and, because of $2p^2=R^2+d$,
+\begin{equation}\mathcal Q^2=8(1+k)(1+R^2)(R^2+d) .\label{Q2}\end{equation}
+
+\emph{The real part.} Multiply the equation before (\ref{gg}) by $w$ and take real parts. With (\ref{bz}) and $\Sigma_1=\re\bar\gamma w=\re\gamma^2\bar\nu$ this gives $2\beta\Sigma_1=\beta T_3k+p\,(2-k)$. On the other hand (\ref{gg}) gives $\Sigma_1=\re[\bar\nu(2+k\nu^2)(2\beta-kT_3\nu)]/E$ with $E=|2+k\nu^2|^2$. Here $E\ne0$: otherwise $\nu^2=-2/k$, but also $\nu=2\beta/kT_3$ would be real. Together this is $p\,\mathcal A=\beta T_3\mathcal B$ with
+\[\mathcal A=12+4(1+k)R^2+4(k-2)d+k(k-2)R^4,\qquad\mathcal B=4+4R^2+4kd+2kR^2d+k^2R^4 .\]
+Multiplied by $4p$ it is $2(R^2+d)\mathcal A=\mathcal Q\mathcal B$. Multiplied by $\mathcal Q$, with (\ref{Q2}) and $R^2+d>0$, it is $\mathcal Q\mathcal A=4(1+k)(1+R^2)\mathcal B$. Now there is the identity
+\[\mathcal Q\mathcal A-4(1+k)(1+R^2)\mathcal B-2\bigl[\mathcal Q^2-8(1+k)(1+R^2)(R^2+d)\bigr]=-k\,\mathcal H,\]
+\[\begin{aligned}\mathcal H={}&16+4R^2+4R^4-16d+16d^2+16R^2d\\&+k\,(16d+20R^2d+12R^4d+6R^6-2R^4)+k^2R^4(4+3R^2).\end{aligned}\]
+So $\mathcal H=0$. We show that $\mathcal H>0$.
+
+\emph{Let $d\ge0$.} Then $16-16d+16d^2\ge12$ and $R^4(4-2k+4k^2)\ge0$, and all other terms are $\ge0$. So $\mathcal H\ge12$.
+
+\emph{Let $d=-\delta<0$.} Then (\ref{kb}) gives $k<1$ and $R^2-2\delta>kR^2$. We can write
+\[\begin{aligned}\mathcal H={}&16+4R^2+16\delta(1-k)+4(R^2-2\delta)^2-20kR^2\delta-2kR^4+4k^2R^4\\&+6kR^4(R^2-2\delta)+3k^2R^6 .\end{aligned}\]
+Here $4(R^2-2\delta)^2\ge4k^2R^4$, $20kR^2\delta\le10k(1-k)R^4$ and $6kR^4(R^2-2\delta)\ge6k^2R^6$. So
+\[\mathcal H\ge16+4R^2+9R^4(R^2+2)\,k^2-12R^4k\ge16+4R^2-\frac{4R^4}{R^2+2}>16 .\qedhere\]
+\end{proof}
+This proves (b) and the main part of (c). It remains to look at the exception.
+\begin{lemma}\label{exc}Let $SO(6,2)$, $c=1$, $u=v=i$ and $t$ be arbitrary, $r=T_1/T_3$ and $m=1-r+r^2$. Up to terms of higher order in $x_1,x_2$
+\[\hat V=\frac{3P}{2m^2}\bigl[(1-2r)^2x_1^2+r^2(2-r)^2x_2^2\bigr] .\]
+The matrix of second derivatives of $V$ has no negative eigenvalue. For $c=-1$ the same holds with $-T_1$ in place of $T_1$.\end{lemma}
+\begin{proof}Now $\gamma_1=1$, $\gamma_2=0$, $v_B=0$ and $P=T_3^3+T_1^3=T_3^3(1+r)m$. At $v=i$ we have $X=(6P,0,0)$ with $6P>0$, so the block of $u$ is positive, and $\hat V$ is defined near $v=i$. With $T_2^2=T_3^2-T_1^2-1$ and up to higher orders
+\[h=6P-18T_1x_1^2+18T_3x_2^2,\qquad l_3=6P+6z_Gx_1^2+6z_Ax_2^2,\qquad D=x_3^2l_3^2-x_1^2l_1^2-x_2^2l_2^2\]
+with $l_1=18T_1(T_3^2-T_1^2)$ and $l_2=-18T_3(T_3^2-T_1^2)$ at $v=i$. Let $q_1=T_1(T_3^2-T_1^2)/P=r(1-r)/m$ and $q_2=T_3(T_3^2-T_1^2)/P=(1-r)/m$. Then
+\[6\hat V=h-12P+\sqrt D=9P\bigl[(1-3q_1)(1+q_1)\,x_1^2+(1-q_2)(1+3q_2)\,x_2^2\bigr],\]
+and $1-3q_1=(1-2r)^2/m$, $1+q_1=1/m$, $1-q_2=r^2/m$, $1+3q_2=(2-r)^2/m$. For $x_1=x_2=0$ we have $\hat V=0$ for every $t$, and $\hat V$ depends on $x_1^2$ and $x_2^2$ only. So there are no other terms of second order.\end{proof}
+This proves Theorem~\ref{lines}. The longer polynomial identities of this section are expanded once more with rational coefficients in \texttt{lines\_exact.py}: the formulas (\ref{zz}), the types (\ref{types}), the form of $Y$, the steps from (\ref{gg}) to $\mathcal H$, and the two coefficients in Lemma~\ref{exc}. The short steps, among them (\ref{V3}), (\ref{dz}) and (\ref{gg}), are done only by hand. The two equations for $t$ are used only in Step 1 for $v=i$, in the case $J=0$, in Step 4 and in Lemma~\ref{typeI}. The condition of \cite{GRS,CGGLPS} is not used.
+
+\section{The derivative in $t$, and the reduction}\label{sec:t}
+At a critical point the derivative of $\hat V$ in every direction of $t$ vanishes. We use one direction,
+\[\delta t=-2i\,(\im t)\,\eps\,\sg/\bar\sg,\qquad\eps=(\theta+\xi)(\tb-\bar\xi)-1 .\]
+In this direction all derivatives are polynomials. Let $f'$ denote the derivative of $|\sg|^{2k}f$ divided by $|\sg|^{2k}$, where $k=1$ for $v_a,n_a,N,h$ and $k=2$ for $D$. The weights satisfy $\delta A_a=3\eps b_a$, $\delta b_a=2\eps\bar b_a+\bar\eps A_a$, $\delta\sg=-\eps\bar\sg$, up to a common phase. With (\ref{R2}) this gives
+\begin{equation}v_a'=2v_a(N+2-v_a),\qquad n_a'=6(N+1)n_a+2Nv_a+4(v_a-1)^2+2-24Q,\label{flow}\end{equation}
+\begin{equation}(N+2)'=6|\eps|^2=6(N+1)^2-24Q,\label{eps}\end{equation}
+and $h'$, $D'$ follow from (\ref{lab}) and (\ref{D}) with fixed $\chi_a$ and $H_a'=2(N+2)'-6v_a'$. So the derivative of $\hat V$ is $\frac1{12}|\sg|^2\cT/s$ with
+\begin{equation}\cT=D'+2es\,\bigl(h'-4(N+2)'\bigr).\label{T}\end{equation}
+\begin{theorem}[computer-assisted]\label{ineq}Let $\theta,\xi\in\C$ satisfy (\ref{E}), let $e\in\{1,-1\}$, and let $\zeta\in\C$ be such that one of the three numbers $\chi_a$ is positive and two are negative. Suppose that $D\ge0$, $s=\sqrt D$,
+\begin{equation}\nabla_\zeta D+2es\,\nabla_\zeta h=0,\qquad\rho\ge|\mu+3q\zeta|,\qquad s+e\,(h-4N-8)\ge0 .\label{hyp}\end{equation}
+Then $\cT>0$.\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{red}]Suppose that a critical point with $V\ge0$, $\re v\ne0$, $|v|\ne1$ has no negative second derivative. By Section~\ref{sec:crit} $X_0>0$ or $X=0$, and (\ref{disc}) holds. If $D>0$, then $\hat V$ is critical in $v$ and $t$. This is the first condition in (\ref{hyp}), and $\cT=0$. If $X=0$, then $D=0$, $\nabla D=2X\cdot\nabla X=0$ and $D'=0$, so again the first condition holds and $\cT=0$. By (\ref{chi}) $\chi_3\ge1$ and $\chi_1,\chi_2<0$. So all hypotheses of \cj{} hold, but not its conclusion.\end{proof}
+The factor $s$ in $\cT$ matters: for $X=0$ the derivative of $\sqrt D$ does not exist, but $\cT=0$ makes sense. The gauge group does not occur here. A pair $(\theta,\xi)$ with (\ref{E}) is a theory together with a point $t$, and only the sign $e$ remains.
+
+\section{The domain of the computation}\label{dom}
+Six real variables, with (\ref{E}) and the two equations in (\ref{hyp}), leave a set of dimension three. In this section we show that all variables except one are bounded, so that a finite computation can prove \cj. We write $n_1=N-1$, $r=|\zeta|^2$, $L=\re\theta\zeta$, $S=es$ and $\kappa=h+S$. The hypotheses are used in the form
+\begin{equation}3q\zeta^2+2\rho\zb+2\mu\zeta-\bar\mu=9\kappa\theta,\qquad F=\tfrac38\kappa(\kappa-2h),\qquad\kappa=4(N+2)+e\,(\text{a number}\ge0),\label{G0}\end{equation}
+\begin{equation}\Pi:=1-3r+2\re\zeta^3=27\chi_1\chi_2\chi_3>0,\qquad r>1 .\label{Pi}\end{equation}
+\subsection{Frame}
+There are a unit vector $\eta\in\C$, an angle $\varphi$ and real numbers $T\ge|m|$ with
+\begin{equation}\begin{gathered}\theta=\eta\,(T\cos\varphi-im\sin\varphi),\qquad\xi=\eta\,(iT\sin\varphi-m\cos\varphi),\\N=T^2+m^2,\qquad j=-Tm,\qquad g=-(T^2-m^2)\,\eta^2 .\end{gathered}\label{frame}\end{equation}
+($T$ and $|m|$ are the singular values of a real $2\times2$ matrix.) We write $\eta^3=C+iS_3$, $\zeta=\eta^2(z_r+iz_i)$, $G=T^2-m^2=|g|$ and $\Theta=\theta\eta^2$. Complex conjugation of all $b_a$, the exchange of two labels, and $\eta\to-\eta$ are symmetries of the problem; with them we may assume $z_i\ge0$, $S_3\ge0$, $\sin\varphi\ge0$. Let $\rho\ge0$. Then Lemma~\ref{four} and $N-1\ge6\sqrt Q\ge6T|m|$ give
+\begin{equation}T^2\ge3.88,\qquad|m|\le0.1716\,T,\qquad n_1\le1.02945\,T^2-1 .\label{Tm}\end{equation}
+From (\ref{E}) and (\ref{frame}), $2G\re\Theta=q-8j^2-N$ and
+\begin{equation}|2N\bar\Theta+G|^2=N(N+2)\,q-4(2N+1)^2j^2 .\label{Th}\end{equation}
+So $q\ge0$, $j^2\le\frac{N(N+2)}{4(2N+1)^2}q\le\frac2{27}q$ and $(\im\Theta)^2\le\frac{N+2}{4N}q\le\frac38q$.
+\begin{lemma}\label{q}If (\ref{E}) holds and $\rho\ge0$, then $q':=(4N+2)q+(64N+32)j^2-2-16\re\theta^3\ge0$.\end{lemma}
+\begin{proof}Let $a=|\theta|$. From $\re\bar g\theta^2=2j^2-Na^2$, $|\im\bar g\theta^2|=2|j||\im\theta\bar\xi|$ and $\theta^2\bar\eta^2=-\theta^2\bar g/G$,
+\[\re\theta^3=\frac{(q-8j^2-N)(Na^2-2j^2)}{2G^2}+R,\qquad|R|\le\frac{2|\im\Theta|\,|j|\,a\sqrt N}G .\]
+\emph{Case $Na^2\ge2j^2$, $N+8j^2\ge q$.} With $G\le N$ and $8a^2=2+2q-32j^2$ the first term contributes to $-16\re\theta^3$ at least $2+2q-32j^2-8a^2q/N-16j^2/N$. Since $a^2\le n_1^2/36$ and $j^2\le n_1^2/36$, we have $8a^2/N\le0.23\,n_1$, $G\ge0.94N$ and $16|R|\le3.5\,|j|\sqrt{q\,n_1}\le48Nj^2+0.07q$. So $q'\ge(4N+4-0.23n_1-0.07)q+(16N-16/N)j^2\ge0$.
+\emph{Case $Na^2<2j^2$.} Then $a^2<j^2/2$, and $q\ge0$ gives $j^2\ge\frac1{18}$; $16a^3\le46|j|^3N^{-3/2}\le4j^2$ because $|j|\le N/6$. So $q'\ge288j^2-2-4j^2>0$.
+\emph{Case $q>N+8j^2$.} $16a^3\le16\cdot\frac{q+1}4\cdot\frac{n_1}6\le0.67N(q+1)$ and $q>4$, so $q'>0$.\end{proof}
+\subsection{The position is bounded}
+Let $\kappa$ be as in (\ref{G0}). Three consequences of (\ref{G0}) and (\ref{disc}) are used:
+\begin{equation}\kappa\Bigl\{\tfrac32(r-\tfrac14)(S-2n_1)+\tfrac92L+9\re\tb\zeta^2\Bigr\}=\Pi\,[\rho-q(r-1)],\label{Cc}\end{equation}
+\begin{equation}9\kappa L\ge-\tfrac32q\,(r-1+\Pi),\label{N1}\end{equation}
+\begin{equation}3q(r-\sqrt r)\le\rho+9|\kappa||\theta|+\Bigl(1+\frac1{2\sqrt r}\Bigr)\Bigl(2\rho+2\sqrt{\rho M_+}\Bigr),\quad M=\tfrac32q(r-1+\Pi)+9\kappa L,\label{N2}\end{equation}
+$M_+=\max(M,0)$. (\ref{Cc}): multiply the first equation of (\ref{G0}) and its conjugate so that $\mu$ is expressed by the rest, $(4r-1)\mu=2\zb B+\bar B$ with $B=9\kappa\theta-3q\zeta^2-2\rho\zb$, and insert this into the second. For the other two put $\mathcal W=3q\zeta^3+\bar\mu\zeta+9\kappa\theta\zeta$. The first equation of (\ref{G0}) says $2(\mu+3q\zeta)\zeta^2=\mathcal W-2\rho r$, so $|\mathcal W|^2\le4\rho r\re\mathcal W$ by (\ref{disc}), and $\bar\mu\zeta=(\half\bar{\mathcal W}-\rho r)\zeta^3/r^2-3qr$. The real part of the definition of $\mathcal W$ becomes
+\[M=\re\mathcal W+\rho\,\frac{\re\zeta^3}r-\frac{\re\bar{\mathcal W}\zeta^3}{2r^2} .\]
+Since $\re\zeta^3\ge\half(3r-1)\ge\frac r4$ and $|\mathcal W|/2\sqrt r\le\sqrt{\rho\re\mathcal W}\le\re\mathcal W+\rho/4$, this gives $M\ge0$, which is (\ref{N1}). The same formula gives $\re\mathcal W\le M+|\mathcal W|/2\sqrt r$, so $w=|\mathcal W|/\sqrt r$ satisfies $w^2\le4\rho M+2\rho w$ and $w\le2\rho+2\sqrt{\rho M}$. Inserting $\bar\mu\zeta$ into $\mathcal W$ and taking absolute values, $3q(r^{3/2}-r)\le|\mathcal W|(1+1/2\sqrt r)+\rho\sqrt r+9|\kappa||\theta|\sqrt r$, which is (\ref{N2}).
+\begin{lemma}\label{U}Let the hypotheses of \cj{} hold and let $U=q(r-1)/n_1^2$.\\
+(a) $e=1$: $U\le41$ if $r\ge3.88$, and $U\le26.2$ if $r\ge15.05$.\\
+(b) $e=-1$: $U\le65$ if $r\ge3.88$ and $q\ge3$.\\
+(c) $e=-1$, $z_i\ge T^2$: $U\le346$, or $\cT>0$. If $q\ge q_0$, then $U\le U_0$ for the pairs in the table.
+\[\begin{array}{c|ccccccccc}q_0&3&1&0.3&0.1&0.03&0.01&0.003&0.001&0.00036\\\hline U_0&38.8&42.3&50.3&64.4&88.1&120.7&173.6&245.8&346\end{array}\]
+\end{lemma}
+\begin{proof}Let $l=|L|/n_1$, $k=\kappa/n_1$, $\Psi=q\Pi/n_1^2$. By (\ref{disc}) and $\rho\ge0$, $|\theta|\le n_1/6$ and $\rho\le n_1^2$. So $l\le\sqrt r/6$, and (\ref{N2}) reads
+\begin{equation}\frac{3U\sqrt r}{\sqrt r+1}\le1+\tfrac32|k|+\Bigl(1+\frac1{2\sqrt r}\Bigr)\Bigl(2+2\sqrt{\tfrac32(U+\Psi)+9kL/n_1}\Bigr)\label{main}\end{equation}
+(with $0$ under the root if this is larger). Let $U>1$, so $q(r-1)>\rho$, and let $\{\cdot\}$ be the bracket in (\ref{Cc}).
+
+\emph{(a)} $S=s\ge0$ and $\kappa>0$, so $\{\cdot\}<0$. This bounds $S-2n_1$ by $\lambda n_1$, $\lambda=(\frac34\sqrt r+\frac32r)/\frac32(r-\frac14)$, so $k\le4+\lambda+12l$ if $L<0$. If $L>0$, then $\kappa\ge4n_1$ gives $12L\le S-2n_1$ and $L\le0.09\,n_1$, a smaller case. Let $L<0$. With $\sigma=S/n_1$ and $\tau=\min(\frac{9l}{2r},\frac1{8l})$,
+\[k\,|\{\cdot\}|\le rn_1\,(2+\sigma+12l)(\tfrac92-\tfrac32\sigma+\tau)\le rn_1\,(12+54l)\]
+for $r\ge3.88$ and $\sigma\le2$ (for $\sigma>2$ the left side is smaller), and (\ref{Cc}) gives $\Psi\le\frac r{r-1}\frac U{U-1}(12+54l)$; (\ref{N1}) and $k\ge2+12l$ give $l(2+12l)\le\frac16(U+\Psi)$. For $U=41$ these inequalities imply that the right side of (\ref{main}) is smaller than the left side. For larger $U$ the ratio of the right side to $U$ decreases. The same with $r\ge15.05$ and $U=26.2$.
+
+\emph{(b)} $S=-s\le0$. For $r>1$ the bracket is at most $-n_1(\frac32r-\frac34\sqrt r-\frac34)<0$, so $\kappa>0$ by (\ref{Cc}). $V\ge0$ is $\kappa\le4n_1+12\le8n_1$. From $s=h-\kappa$, $s\le2n_1+12|L|$ for $L<0$, so $|\{\cdot\}|\le rn_1(\frac{15}2+18l+\tau)$ and $\Psi\le\frac r{r-1}\frac U{U-1}\,8\,(\frac{15}2+18l+\tau)$. Now $4|\theta|^2\le q+1$, so $l^2\le\frac{q+1}4\frac r{n_1^2}\le\frac U3\frac r{r-1}$ for $q\ge3$. At $U=65$ (\ref{main}) is violated. If $L\ge0$, then $s\ge0$ gives $9kL\le\frac34n_1$, a smaller case.
+
+\emph{(c)} Here $r\ge T^4\ge15.05$. For $q\ge q_0$ the same proof with $l^2\le\frac{1+1/q_0}4\frac r{r-1}U$ gives the table. Let $q<0.00036$. By (\ref{Th}) $\Theta=-\half+O(\sqrt q)$, precisely $|\Theta+\half|\le0.62\sqrt q$, and with $\eta^6\theta^2\bar g=-G\,\Theta^2$ one finds $|\eta^6-1|\le3\sqrt q$. If $z_r\le0$, then $L\ge-|\im\Theta|z_i$. If $0<z_r\le z_i$, then $\Pi>0$ means $\re\eta^6(z_r+iz_i)^3\ge\half(3r-1)$, and this forces $z_r\le1.6\sqrt q\,z_i$. In both cases $L\ge-1.7\sqrt{qr}$, so $l\le1.8\sqrt U$ if $L<0$, much less than for $q=q_0$ in the last column, and $U\le346$ again. Let $z_r>z_i$ and $U>1$. We show $\cT>0$. By (\ref{F}) and (\ref{T}), for $e=-1$,
+\[\half\cT=\tfrac43\bigl[q'(\re\zeta^3-1)+\rho'(r-1)+\re\mu'(\zeta^2-\zb)\bigr]+\kappa h'+24\,s\,|\eps|^2 .\]
+Here $\re\zeta^3\ge1$ and $q'\ge0$ by Lemma~\ref{q}; $\kappa>0$; $L=\re\Theta z_r-\im\Theta z_i<0$ and
+\[h'=12\,[N(N+1)-4Q-2NL+2|\theta|^2+2\re\tb^2\zeta]>0 ,\]
+because $2N|L|$ is larger than $2|\theta|^2\sqrt r$. From (\ref{flow}) one computes
+\[\rho'=2n_1(6N^2+6N-24Q+12|\theta|^2)-144N|\theta|^2+144\re\theta^3-(288N+144)j^2\ge33N^2\]
+and, with $\delta g=6(N+1)g+4N\tb+8\theta^2$ and $\delta\theta=2N\theta-2\tb^2$, that $\mu'\eta^4$ and $\rho'$ have the same value $12N^3-54N-12$ at $\Theta=-\half$, $\eta^6=1$, $j=0$, and that $|\mu'\eta^4-\rho'|\le150N^2\sqrt q$. Since $r+\re(z_r+iz_i)^2=2z_r^2\ge r$, the bracket is at least
+$33N^2(r-1-\sqrt r)-3N^2(r+\sqrt r)>0$ for $r\ge15.05$.\end{proof}
+The numbers in this proof are evaluated with rational arithmetic and rounded roots in \texttt{domain\_bounds.py}; the program also tests Lemmas~\ref{four}, \ref{q} and the two estimates for small $q$ at random points.
+
+\subsection{Charts}\label{charts}
+The last variable is $z_r\in\R$; it is used for $|z_r|\le512$, and $1/z_r$ for $|z_r|\ge512$ (families $0$ and $3$ of the programs). The other five are covered by $20$ boxes. We write $\pi=CT\cos\varphi$, $c_\varphi=|\cos\varphi|$, $s_\varphi=\sin\varphi$. By (\ref{E}) and (\ref{frame})
+\begin{equation}2(T^2-m^2)(\pi+S_3ms_\varphi)=8T^2m^2+4T^2c_\varphi^2+4m^2s_\varphi^2-T^2-m^2-1 .\label{pi}\end{equation}
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rll@{}}
+&variables $v_0,\dots,v_4$&used for\\\hline
+\multicolumn{3}{@{}l}{$z_i\le T$, $|m|\le1$; $v_1=z_i/T$, $v_3=m$:}\\
+0&$1/T$, $v_1$, $\cos\varphi$, $m$, $CT$&$S_3\ge.69$, $c_\varphi\le.72$, $|C|T\le8$\\
+1&$1/T$, $v_1$, $s_\varphi$, $m$, $CT$&$S_3\ge.69$, $s_\varphi\le.72$, $|C|T\le8$\\
+2&$|C|$, $v_1$, $\pi$, $m$, $1/|C|T$&$S_3\ge.69$, $|C|T\ge8$\\
+3&$1/T$, $v_1$, $\pi$, $m$, $S_3T$&$S_3\le.72$, $S_3T\le8$\\
+4&$S_3$, $v_1$, $\pi$, $m$, $1/S_3T$&$S_3\le.72$, $S_3T\ge8$\\\hline
+\multicolumn{3}{@{}l}{$T\le z_i\le T^2$; $o=z_i/T^2$, $\ell=T/z_i$, $v_3=m/\ell$:}\\
+5&$o$, $\ell$, $\cos\varphi/\ell$, $v_3$, $C/o$&$S_3\ge.69$, $c_\varphi\le.72$, $|C|\le8o$\\
+6&$o$, $\ell$, $s_\varphi$, $v_3$, $C/o$&$S_3\ge.69$, $s_\varphi\le.72$, $|C|\le8o$\\
+7&$|C|$, $\ell$, $\pi$, $v_3$, $o/|C|$&$S_3\ge.69$, $|C|\ge8o$\\
+8&$o$, $\ell$, $\pi$, $v_3$, $S_3/o\ell^2$&$S_3\le.72$, $S_3\le6o\ell^2$\\
+9&$o$, $\ell/\tau$, $\pi$, $v_3$, $\tau=(S_3/o)^{1/2}$&$S_3\le.72$, $6o\ell^2\le S_3\le8o$\\
+10&$S_3$, $\ell$, $\pi$, $v_3$, $o/S_3$&$S_3\le.72$, $S_3\ge8o$\\\hline
+\multicolumn{3}{@{}l}{$z_i\ge T^2$; $y=T^2/z_i$, $v_1=y$, $v_3=mT/y$:}\\
+11&$1/T$, $y$, $S_3T^2/y$, $v_3$, $(\pi+\half)/y^2$&$S_3\le.72$, $S_3\le6y/T^2$\\
+12&$1/T\tau$, $y$, $\tau=(S_3/y)^{1/2}$, $v_3$, $(\pi+\half)/y^2$&$S_3\le.72$, $S_3\ge6y/T^2$\\
+13&$1/T$, $y$, $|C|$, $v_3$, $T\cos\varphi$&$S_3\ge.69$\\\hline
+\multicolumn{3}{@{}l}{$z_i\le T$, $|m|\ge1$; $k=1/|m|$, $v_3=\pi/m^2$, $v_4=z_i|m|/T$:}\\
+14&$k$, $m^2/T$, $S_3T/|m|$, $v_3$, $v_4$&$S_3\le.72$, $c_\varphi\le.72$, $S_3T\le40|m|$\\
+15&$k$, $|C|$, $c_\varphi$, $v_3$, $v_4$&$S_3\ge.69$\\
+16&$k$, $s_\varphi$, $S_3/k$, $v_3$, $v_4$&$S_3\le.72$, $s_\varphi\le.72$, $S_3\le20k$\\
+17&$k$, $S_3/k$, $|m|/S_3T$, $v_3$, $v_4$&$S_3\le.72$, $c_\varphi\le.72$, $S_3T\ge40|m|$, $S_3\le k$\\
+18&$S_3$, $k/S_3$, $m^2/T$, $v_3$, $v_4$&$S_3\le.72$, $c_\varphi\le.72$, $S_3T\ge40|m|$, $S_3\ge k$\\
+19&$S_3$, $k/S_3$, $s_\varphi$, $v_3$, $v_4$&$S_3\le.72$, $s_\varphi\le.72$, $S_3\ge20k$
+\end{tabular}\end{center}
+\begin{lemma}\label{cov}Let the hypotheses of \cj{} hold and let $\cT\le0$. Then the point lies in one of the $20$ charts, and its variables lie in the ranges that are written in the programs. In particular they are bounded.\end{lemma}
+\begin{proof}$T\ge1.96$, so $T\le T^2$, and the four groups cover all $(T,m,z_i)$. Since $0.72^2>\half$, one of $|C|\le0.72$, $S_3\le0.72$ holds, and one of $c_\varphi\le0.72$, $s_\varphi\le0.72$; if $|C|\le0.72$, then $S_3\ge0.69$. Inside each group the conditions in the last column then exhaust all cases. \emph{Ranges.} $1/T\le0.508$ and $|m|\le0.1716T$ are (\ref{Tm}). For $|m|\le1$ (\ref{pi}) gives $-0.75\le\pi\le6.8$; in the second group $|m|\le2.5$ and $-0.75\le\pi\le30$. Let $q_*=qz_i^2/T^4$. In the second group $r\ge z_i^2\ge3.88$, and by Lemma~\ref{U} (a), (b) and (\ref{Tm}) $q_*\le92.9$ if $e=1$ or $q\ge3$; if $q\le3$, then $q_*\le3$. Since $q_*=16v_3^2+4(T^2\cos^2\varphi+m^2\sin^2\varphi)o^2-o^2$ there, $|v_3|\le2.5$, $|\cos\varphi/\ell|\le5$, and in chart 6 $\ell\ge0.69/5$. In the fourth group $q\ge16T^2m^2-1\ge3$; $v_4>2.35$ would imply $z_i\ge13.6$, and with $r\ge184$ the same lemma gives $16v_4^2\le q_*+0.26\le69.6$, a contradiction; (\ref{pi}) divided by $m^2$ gives $2.35\le v_3\le7.25$, and $m^2/T=|C\cos\varphi|/v_3\le0.43$. The programs also use $q_*\le95$ in this group; for $r\ge3.88$ this is Lemma~\ref{U}, and for $r<3.88$ it follows from $q\le16T^2m^2+4|\theta|^2\le0.6\,T^4$. In the third group $q_*=q/y^2$ is bounded by Lemma~\ref{U}: by $31$ for $e=1$, and for $e=-1$ by $44$ to $400$ for the nine values of $q_0$. Then $|v_3|\le2$ or $5$, and (\ref{pi}) and
+\[|\im\eta^6|=2S_3|C|\le3.05\sqrt q\quad(q\le0.107)\]
+bound $S_3/y$ and $(\pi+\half)/y^2$. This estimate follows from (\ref{Th}) in the same way as in Lemma~\ref{U} (c): $\eta^6$ is a positive multiple of $\Theta^2/(-\theta^2\bar g)$, and for $q\le0.107$ one finds by hand that the angle of $\Theta^2$ is at most $0.83$ and the angle of $-\theta^2\bar g$ at most $0.19$. So the angle of $\eta^6$ is at most $1.02$ and $S_3\le\sin0.51<0.69$. Hence $q>0.107$ in chart 13, and the bound of $q/y^2$ gives $y\ge0.05$ for $e=1$ and $y\ge0.02$ for $e=-1$; there $4T^2\cos^2\varphi\le4|\theta|^2\le q+1$. The other numbers are in \texttt{domain\_bounds.py}.\end{proof}
+
+\section{The computation}\label{run}
+\subsection{Two programs}
+Both programs divide the $20$ boxes, for all signs and both signs $e$, into cells: $4\,665\,600$ cells for $|z_r|\le512$ (family 0) and $819\,200$ for $|z_r|\ge512$ (family 3). A cell is closed if interval arithmetic shows that on the whole cell one of the equations (\ref{E}), (\ref{hyp}) has no solution, or one of the inequalities in (\ref{hyp}) or $\rho\ge0$ or $D\ge0$ or (\ref{Pi}) fails, or $\cT>0$, or the cell lies outside the ranges or in another chart. Otherwise it is halved. What is not closed within a time limit is cut into $64$ pieces and worked on again in a second pass, without a limit for the single piece. In two cases there was a further pass (Section~\ref{passes}). For $|z_r|\ge512$ both programs use a lower bound for $\cT$: they leave out the term $\frac83q'(\re\zeta^3-1)$, which is not negative by Lemma~\ref{q}.
+
+The first program (\texttt{first/}) evaluates formulas that were derived by hand from (\ref{F}). The second program (\texttt{second/}) evaluates lists of monomials that a computer algebra program made from (\ref{lab}), (\ref{D}), (\ref{flow}). It has its own interval arithmetic: every operation is rounded upward, and the lower end is stored with the opposite sign. The first program rounds to the nearest number and then moves both ends outward by a relative $2.3\cdot10^{-16}$. The condition (\ref{Pi}) is tested in another way, and boxes are cut in another way. In both programs a box that has become too small to be halved counts as open. The two programs share the charts, the ranges and the constants of the tests, and they rest on the same lemmas; the list of the cells and the script that makes the joint verdict are the same, too. So they are independent in their formulas and their arithmetic, but not as proofs, and a comparison of the two would not show an error in what they share. A finished run of one program is enough for a proof; the second one is a check. The first program assumes that $\cos$, $\sin$, $\arcsin$, $\arccos$ of the C library are right to $10^{-12}$.
+
+\subsection{The runs}\label{passes}
+\begin{proof}[Proof of \cj]By Lemma~\ref{cov} the points with $\cT\le0$ lie in the cells of the families 0 and 3. Each of the two programs closed all cells of both families, in public runs \cite{runs}:
+\begin{center}\small\begin{tabular}{llllll}
+program&family&branches&closed in pass 1&pass 2&later\\\hline
+first&0&\texttt{88}&$4\,664\,213$ cells&$1387$ cells, $88\,768$ pieces&\\
+first&3&\texttt{89}, \texttt{93}&$818\,665$ cells&$535$ cells, $34\,220$ pieces&$20$ pieces\\
+second&0&\texttt{90}, \texttt{92}&$4\,665\,405$ cells&$195$ cells, $11\,760$ pieces&$720$ pieces\\
+second&3&\texttt{91}&$819\,199$ cells&$1$ cell, $64$ pieces&
+\end{tabular}\end{center}
+(\texttt{88} stands for the branch \texttt{interval-tests-88}, and so on.) The last jobs of the runs \texttt{88}, \texttt{93}, \texttt{92} and \texttt{91} compare the results with the complete list of cells and print
+\begin{quote}\small\raggedright
+\texttt{family 0 ALL CLOSED: 100 lines, 4665600 cells, 4664213 closed in pass 1, 1387 in pass 2 by 88768 pieces, 2296820330 and 3518741244 boxes, 0 faults}\\[2pt]
+\texttt{family 3 ALL CLOSED: 200 lines, 819200 cells, 818665 closed in pass 1, 535 cells in pass 2: 34220 pieces closed in pass 2, 20 pieces in passes 3 and 4 (1280 and 0 items, 1913070 and 0 boxes), 0 faults}\\[2pt]
+\texttt{family 0 ALL CLOSED: 100 lines, 4665600 cells, 4665405 closed in pass 1, 195 cells in pass 2: 11760 pieces closed in pass 2, 720 in pass 3, 0 faults}\\[2pt]
+\texttt{family 3 ALL CLOSED: 200 lines, 819200 cells, 819199 closed in pass 1, 1 in pass 2 by 64 pieces, 504749042 and 1039098 boxes, 0 faults}
+\end{quote}
+A cell counts as closed only if it has been cut into finitely many boxes and one of the tests holds in interval arithmetic on each of them.\end{proof}
+Two of the six runs, \texttt{89} and \texttt{90}, ended with open pieces. An open piece is an unfinished search, not a counterexample, but it has to be closed. This was done as follows.
+
+\emph{First program, family 3.} In its second pass (branch \texttt{interval-tests-89}) one of the $536$ processes reached its time limit of five hours; $20$ of the $34\,240$ pieces were left open, $19$ of them not begun. We repeated exactly these $20$ pieces with the unchanged program, each cut into $64$ smaller ones (branch \texttt{interval-tests-93}); all $1280$ were closed.
+
+\emph{Second program, family 0.} In its second pass (branch \texttt{interval-tests-90}) $720$ of the $12\,480$ pieces could not be closed. All of them are in chart 8, $360$ for each sign $e$, and touch the face $T/z_i=0$; this was counted in the stored files of the run. This face belongs to $T\to\infty$ and contains no point of the scalar manifold. There the lists of the second program for $D$, for $\cT$, for one second derivative and for the $z_i$-component of the first equation in (\ref{hyp}) had a common factor $(T/z_i)^2$, and the list for $s+e(h-4N-8)$ the factor $T/z_i$, that appear only after (\ref{E}) has been used, so that rounding decided the signs. We replaced the lists of this chart by lists in which (\ref{E}) has been used. The two versions agree wherever (\ref{E}) holds; this was checked exactly, function by function. The changed program closed the $720$ pieces (branch \texttt{interval-tests-92}). The change was made after the open pieces had been seen. The other cells were not run again: passes 1 and 2 rest on the earlier version of the lists, and both versions are valid on the solutions of (\ref{E}). The first program has these factors divided out and was not changed.
+
+In both cases a joint verdict makes the lists again and checks that every cell was closed by the first pass or by all its pieces, each counted once. It relies on the stored files of the earlier run. The stored files of all six runs are attached to the release of the programs; the README says how to repeat the verdicts from them, and what a verdict would not notice if such a file were damaged.
+
+\subsection{Exact comparison with the definitions}\label{exact}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \texttt{expansion.py} proves Theorem~\ref{form} and Lemma~\ref{alg} by expansion with integer coefficients, for the four rows of (\ref{W}) and all $c$.
+\item \texttt{lines\_exact.py} proves Proposition~\ref{closed}, the formulas (\ref{zz}) and the longer identities of Section~\ref{sec:lines} in the same way.
+\item \texttt{potential\_exact.py} compares (\ref{V}), (\ref{W}) with the potential of the embedding tensor \cite{dWST}
+\[V=\tfrac1{672}\bigl(X_{MN}{}^RX_{PQ}{}^SM^{MP}M^{NQ}M_{RS}+7X_{MN}{}^QX_{PQ}{}^NM^{MP}\bigr)\]
+in the $56$-dimensional representation of $E_{7(7)}$, on the six scalars. It also checks (\ref{R2}), (\ref{E}), (\ref{F}), (\ref{flow}) and (\ref{eps}).
+\item \texttt{exact\_programs.cpp} includes the sources of both interval programs without a change, the second one in both versions, puts numbers of a finite field in the place of the intervals, and compares the formulas that they use, in all charts, for all signs and both families, with the functions of this paper. There are two exceptions. One test of the first program (\texttt{twochi}) uses $\cos$ and $\sin$ and is not compared, and two auxiliary variables of the charts $8$ to $12$ are written out again in the check. The interval arithmetic itself is tested by the programs' own self-test.
+\end{itemize}
+The last two programs work at random points of a field with $p$ elements, where $p$ is a random prime between $2^{60}$ and $2^{61}$. If one of the compared formulas were wrong, it could pass by accident at one point with a probability of at most $2\cdot10^{-8}$. This is a crude bound by the degrees and the sizes of the coefficients (README); there are several points for each formula. Formulas with one changed coefficient are rejected: all $1220$ changes of the lists of the second program, in each of its two versions, and four of four changes of constants in the first.
+
+\section{Critical points found numerically}\label{num}
+\texttt{critical\_points.py} searches with random starting points (floating point; a search, not a proof of completeness). The table shows points with $V>0$ for some values of $c$; $m^2$ is the mass squared of the six scalars in units with $M_{\rm Planck}=1$, and the other $64$ scalars are not listed.
+\begin{center}\small\begin{tabular}{llrrrl}
+theory&$c$&$V$&two lowest $m^2/V$&$N$&\\\hline
+$SO(6,2)$&$0.65$&$0.1433$&$-2.135$, $-1.869$&$1.00$&\\
+$SO(6,2)$&$0.7$&$1.1520$&$-2.932$, $-1.191$&$0.94$&\\
+$SO(6,2)$&$0.8$&$2.6780$&$-3.575$, $-0.576$&$0.69$&\\
+$SO(6,2)$&$0.9$&$3.9425$&$-4.034$, $-0.082$&$0.44$&\\
+$SO(6,2)$&$1$&$5.0990$&$-3.786$, $-0.141$&$0.25$&on the line $|v|=1$\\
+$SO(4,4)$&$0$, $0.2$, $0.7$, $1$&$2(1+c^2)$&$-2$, $-2$&$1$&$t=u=v=i$\\
+$SO(4,4)'$&$0$&$2.3599$&$-1.652$, $-1.155$&$0.41$&the point of \cite{DI2}; $v=i$\\
+$SO(4,4)'$&$0.4$&$3.9475$&$-0.494$, $-0.404$&$0.78$&the same family
+\end{tabular}\end{center}
+For $SO(6,2)$ with $c=0.8$ and $0.9$ there is a second point, on the line $|v|=1$; for $c=0$, $0.5$ and $0.6$ we found no point with $V>0$. The points of the first four rows have $N<4$, $\re v\ne0$ and $|v|\ne1$, so Theorems~\ref{crit} and~\ref{red} apply to them. The point $t=u=v=i$ is critical in both sectors of $SO(4,4)$; in the second one the two lowest values for $c=0$ are $-2$ and $1$. For $SO(8)$ we found no point with $V>0$ for $c=0$, $0.5$, $1$, in agreement with \cite{BFP} for $c=0$. All points with $V>0$, $\re v\ne0$ and $|v|\ne1$ that we found have $N<4$, far from the part of the domain where \cj{} is needed. On the two lines $N$ can be larger: the second point of $SO(6,2)$ has $N=5.60$ at $c=0.77$. Points with $V<0$ and $N\ge4$ occur, with $N$ up to about $100$. At all points that we found, of either sign of $V$, the statement of Theorem~\ref{crit} is true.
+
+\subsection{Points on the two lines}
+We use the notation of Section~\ref{sec:lines}. Five kinds of points with $V>0$ are known to us.
+
+(i) \emph{$SO(4,4)$, both rows, $t=u=v=i$, every $c$.} $V=2(1+c^2)$. This is the point with symmetry $SO(4)\times SO(4)$; its masses are known for every $c$ \cite{DI2,KN1}.
+
+(ii) \emph{$SO(4,4)'$, $v=i$, the points of \cite{DI2}.} Here $X=0$, $T_1=0$, $U_2=0$, and with $r=|T_2|/T_3$
+\begin{equation}|\gamma_2|\,(3r-2r^3)=1,\quad r^2<\half,\quad\gamma_2T_2<0,\quad U_0=\frac{1+2r^2}{1-2r^2},\quad\frac V{1+c^2}=\frac6{(3-2r^2)\sqrt{1-r^2}} .\label{fam}\end{equation}
+Since $3r-2r^3$ increases to $\sqrt2$ at $r^2=\half$, there is such an $r$ exactly for $|\gamma_2|>1/\sqrt2$, that is, $|c|<\sqrt2-1$ or $|c|>\sqrt2+1$. \emph{These are all critical points of this row with $X=0$ and $v=i$.} Indeed, $H_3=0$ means $P=v_B$, and the derivatives in $t$ give $(U_0+1)\,dP=(U_0-1)\,dv_B$. As in Lemma~\ref{Pcrit} $T_1=0$ follows. Then $P=v_B$ is the first equation, and the derivative in $T_2$ is $(U_0-1)/(U_0+1)=2r^2$. The derivatives in $x_1$ and $x_2$ give $l_AU_1=l_GU_2=0$, where $l_A=0$ and $l_G\ne0$. By Step~1 of Section~\ref{sec:linesproof} they are unstable. This was known from the closed formulas (3.11) to (3.13) of \cite{DI2}; the two negative values for (ii) in the table below agree with (3.12) and (3.13) there. In the third row we found no such point.
+
+(iii) \emph{$SO(4,4)'$, $|v|=1$, $u=v$, $T_2=0$.} The same with $\gamma_1$ in place of $\gamma_2$: $|\gamma_1|\,(3r-2r^3)=1$ with $r=|T_1|/T_3$, $r^2<\half$, $\gamma_1T_1<0$, and $x_1^2=U_1^2=2r^2/(1-2r^2)$. So $\sqrt2-1<|c|<\sqrt2+1$, and $V/(1+c^2)$ is the same function of $r$ as in (\ref{fam}). These points belong to the case $J=\Lambda=0$ of Step~3, with $H_a=0$ and $H_3=Z_b=6P$. For a proof insert this: then $\partial_i\Lambda=-24P\,\partial_iH_a$, and the derivatives in $t$ are $(1+x_1^2)\,dP=x_1^2\,dv_A$. The theories of $SO(4,4)$ with the parameters $c$ and $(1-c)/(1+c)$ are the same \cite[(5.3)]{DIM}, and this map exchanges $|\gamma_1|$ and $|\gamma_2|$. So (iii) is probably the family (ii) at another place of the sector. For $c=\frac12$ and $c=\frac13$ the values of $V/(1+c^2)$ and four of the six masses agree. Moreover, the two negative values for (iii) in the table below are, to the digits shown, the values of (3.11) and (3.13) of \cite{DI2} at the parameter $(1-c)/(1+c)$; at the points (ii) the scalar of (3.11) does not belong to our six. So the instability of (iii) was very probably known, too. We did not compare the $70$ masses.
+
+(iv) \emph{$SO(4,4)'$, $|v|=1$, $J=\Lambda=0$, $T_1T_2\ne0$.} We find such points numerically for $c$ from about $0.405$ to $0.42$. For $c=\sqrt2-1$ one of them has $T_1=-T_2$, $T_1^2=\frac14(\sqrt5-1)$, $x_1^2(1+x_1^2)=\frac14(\sqrt5+1)$ and $V=2\sqrt2\,(1+c^2)\,T_1(T_1^2+2)$ for $T_1>0$.
+
+(v) \emph{$SO(6,2)$, $|v|=1$, type II.} By Step~5 of Section~\ref{sec:linesproof} such points with $V>0$ have $Y<0$, so $\Lambda>0$, and $V$ has a negative second derivative along the line. We find numerically one family for $c$ from about $0.767$ to $1$, and its images under $c\mapsto1/c$ and $c\mapsto-c$. If $c$ decreases, $V$ goes to $0$ and $t$ goes to the boundary of the half-plane. To leading order for large $|T_1|$, $|T_2|$ the end is at $c=\tan37.5^\circ=0.7673$; this is not a proof.
+
+We do not know whether the points (iv) and (v) have been described before. The table gives some values. The last column is the mean of the second derivatives in the directions $f$ and $if$ of the known condition (Section~\ref{res}), with $m_+=m_-$ at all these points; if it is positive, the condition says nothing.
+\begin{center}\small\begin{tabular}{llllll}
+theory&&$c$&$V/(1+c^2)$&two lowest $m^2/V$&mean$/V$\\\hline
+$SO(4,4)$&(i)&all&$2$&$-2$, $-2$&$-2$\\
+$SO(4,4)'$&(i)&all&$2$&$-2$, $1$&$-0.5$\\
+$SO(4,4)'$&(ii)&$0$&$2.3599$&$-1.652$, $-1.155$&$-0.451$\\
+$SO(4,4)'$&(ii)&$0.3$&$2.6476$&$-1.314$, $-0.991$&$-0.242$\\
+$SO(4,4)'$&(ii)&$0.4$&$3.4030$&$-0.494$, $-0.404$&$+0.866$\\
+$SO(4,4)'$&(iii)&$0.45$&$3.0887$&$-0.708$, $-0.204$&$+0.547$\\
+$SO(4,4)'$&(iii)&$0.5$&$2.7713$&$-1.000$, $-0.915$&$+0.067$\\
+$SO(4,4)'$&(iii)&$0.7$&$2.4329$&$-1.542$, $-1.115$&$-0.292$\\
+$SO(4,4)'$&(iii)&$0.9$&$2.3657$&$-1.627$, $-1.152$&$-0.353$\\
+$SO(4,4)'$&(iv)&$0.41$&$3.7593$&$-0.946$, $-0.202$&$+1.414$\\
+$SO(4,4)'$&(iv)&$0.41$&$3.6243$&$-1.277$, $-0.553$&$-0.104$\\
+$SO(4,4)'$&(iv)&$\sqrt2-1$&$3.6305$&$-1.285$, $-0.507$&$-0.099$\\
+$SO(6,2)$&(v)&$1$&$2.5495$&$-3.786$, $-0.141$&$-1.191$\\
+$SO(6,2)$&(v)&$0.9$&$2.1675$&$-4.205$, $\phantom{-}0.052$&$-1.224$\\
+$SO(6,2)$&(v)&$0.8$&$0.8506$&$-9.435$, $\phantom{-}1.391$&$-0.464$\\
+$SO(6,2)$&(v)&$0.775$&$0.2790$&$-33.05$, $\phantom{-}1.549$&$+12.1$\\
+$SO(6,2)$&(v)&$0.77$&$0.1234$&$-90.23$, $\phantom{-}1.673$&$+54.9$
+\end{tabular}\end{center}
+The program \texttt{lines\_points.py} computes this table from the formulas of Section~\ref{sec:lines} and compares gradient and masses with the full potential. A second program, \texttt{lines\_search.py}, does not use these formulas. It searches on the two lines with the full potential, at $13$ values of $c$ from $0$ to $1$, with $200$ starting points for each row, line and value of $c$. In our run it found, up to the reflections, $46$ different points with $V>0$: $13$ in the third row, $27$ in the last row, $6$ for $SO(6,2)$ and none for $SO(8)$. At each of them the matrix has a negative eigenvalue. The search is not complete. For $c=0.41$ it missed a point of kind (iv) with $V/(1+c^2)=3.7593$, which the equations give.
+
+\subsection{The known condition}
+We evaluated the condition of \cite{CGGLPS} with both masses $m_\pm$, as explained in Section~\ref{res}, also at the points off the lines. (Floating point; the formula agrees with numerical second derivatives up to a relative $4\cdot10^{-6}$.)
+\begin{center}\small\begin{tabular}{llll}
+theory, $\re v\ne0$, $|v|\ne1$&$c$&$V/m_\pm^2$&mean$/V$\\\hline
+$SO(6,2)$&$0.65$&$<0.001$ and $1991$&$2533$ and $-1.998$\\
+$SO(6,2)$&$0.7$&$0.024$ and $35.1$&$30.9$ and $-1.912$\\
+$SO(6,2)$&$0.8$&$0.185$ and $6.14$&$2.12$ and $-1.700$\\
+$SO(6,2)$&$0.9$&$0.728$ and $1.75$&$-0.830$ and $-1.448$
+\end{tabular}\end{center}
+So at every point with $V>0$, $\re v\ne0$ and $|v|\ne1$ that we found, the known condition already shows the tachyon, as Theorem~\ref{crit} does. From $c=0.84$ to $0.9$ these points have $V\le4m_\pm^2$, but the mean with the actual direction $f$ is negative there, too. On the lines there are points at which the mean is positive with both masses. For the kinds (ii) and (iii) the evaluation can be done by hand. With $r$ as above, $m_+^2=m_-^2=V\,r^2/(1-2r^2)$, and the mean divided by $V$ is
+\[\frac{2r^2-\frac23\,(1+r^4)/(1+r^2)}{1-2r^2}\ \text{ for (ii)},\qquad\frac{2r^2-\frac23\,(1-r^2+2r^4)/(1+r^2)}{1-2r^2}\ \text{ for (iii)}.\]
+It is positive exactly for $2r^4+3r^2>1$ and for $r^4+4r^2>1$. For $0\le c\le1$ this is the range from $c=0.35698$ to the end at $\sqrt2-1$ for (ii), and from $\sqrt2-1$ to $c=0.51512$ for (iii). For kind (v) the mean changes its sign near $c=0.795$, and it is positive at the points that we tested between this value and the end near $0.767$; for kind (iv) it is positive at one of the two points for $c=0.405$ and for $c=0.41$. There the condition says nothing, and Theorem~\ref{lines} applies. The conditions with the masses of the six gravitini in the triplets are not stronger at the points of $SO(6,2)$ and of kind (ii) that we tested: for $SO(6,2)$ they have $V/m^2<0.16$ and a positive mean, and at the points of \cite{DI2} all eight masses are equal.
+
+\emph{At every point with $V>0$ that we know, a part of the proof that is by hand is enough:} Theorem~\ref{crit} off the two lines and Theorem~\ref{lines} on them. The computation of Section~\ref{run} is needed for the statement that no further point can be stable.
+
+\section{Search for earlier work}
+We read the text of \cite{G} and parts of \cite{BFP,BGR,CGGLPS,BoR,BLR,DI1,DI2,CDIZ,KN1,KN2}, and the abstracts of \cite{DGR,DD,BDDD,GRS,BFIS}. On 24, 25 and 26 December 2026 we looked at the titles of the papers since 2015 that cite \cite{G,BGR,BLR,CDIZ,DI2,DIT,KN1,KN2} according to INSPIRE, at a part of the lists for \cite{BFP,DGR,DD,DI1} and, selected by words, for \cite{CGGLPS,BoR}, at the titles in the arXiv section hep-th of December 2026 up to 25 December, filtered by words, and at DataCite and names of repositories at GitHub. For Section~\ref{num} we read equation (5.3) of \cite{DIM}. For the remark on $SO(7,1)$ in Section~\ref{not} we read the text of \cite{BGR2} and the lists of masses in \cite{GST}. We opened the theses \cite{Bi,Kl,Pa} and found no de Sitter point of $SO(6,2)$ in them; of other theses we saw only titles. Of the master thesis of R.~Costantini, Machine learning supergravity vacua (Padua, 2024), which treats maximal supergravity in four dimensions, we could read only the abstract. Berman, Fischbacher, Inverso and Scellier report $390$ critical points of the $SO(8)$ theories with a dyonic parameter, found numerically \cite{BFIS}; we did not compare them with our sector. We did not search Zenodo, HAL and other preprint servers themselves, or MathOverflow. We found the sector, its superpotential and the condition of \cite{GRS,CGGLPS}, as said above, but no other general statement on the critical points with $V>0$ in it, and not the form of the potential in Theorem~\ref{form} and Proposition~\ref{closed}. This is not a statement of priority.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work. The author takes responsibility for the content. The paper has not been peer reviewed, and the proofs have not been formalized in a proof assistant. The programs are at
+\begin{center}\small\url{https://github.com/arhancanli/quantavane-maximal-supergravity-so3-sector}\end{center}
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BDDD} J.~Bl{\aa}b\"ack, U.~H.~Danielsson, G.~Dibitetto, S.~C.~Vargas, Universal dS vacua in STU-models, arXiv:1505.04283.
+\bibitem{BFP} N.~Bobev, T.~Fischbacher, K.~Pilch, A new $\mathcal N=1$ AdS$_4$ vacuum of maximal supergravity, arXiv:1909.10969.
+\bibitem{BGR} A.~Borghese, A.~Guarino, D.~Roest, Triality, periodicity and stability of $SO(8)$ gauged supergravity, arXiv:1302.6057.
+\bibitem{BGR2} A.~Borghese, A.~Guarino, D.~Roest, All $G_2$ invariant critical points of maximal supergravity, JHEP 1212 (2012) 108, arXiv:1209.3003.
+\bibitem{BFIS} D.~Berman, T.~Fischbacher, G.~Inverso, B.~Scellier, Vacua of $\omega$-deformed $SO(8)$ supergravity, JHEP 2206 (2022) 133, arXiv:2201.04173.
+\bibitem{Bi} S.~Bielleman, Stability in maximal supergravity, master thesis, University of Groningen, 2014.
+\bibitem{BLR} A.~Borghese, R.~Linares, D.~Roest, Minimal stability in maximal supergravity, arXiv:1112.3939.
+\bibitem{BoR} A.~Borghese, D.~Roest, Metastable supersymmetry breaking in extended supergravity, arXiv:1012.3736.
+\bibitem{GRS} M.~G\'omez-Reino, C.~A.~Scrucca, Locally stable non-supersymmetric Minkowski vacua in supergravity, JHEP 0605 (2006) 015, arXiv:hep-th/0602246; see also JHEP 0609 (2006) 008, arXiv:hep-th/0606273.
+\bibitem{CGGLPS} L.~Covi, M.~G\'omez-Reino, C.~Gross, J.~Louis, G.~A.~Palma, C.~A.~Scrucca, de Sitter vacua in no-scale supergravities and Calabi-Yau string models, JHEP 0806 (2008) 057, arXiv:0804.1073.
+\bibitem{CDIZ} F.~Catino, G.~Dall'Agata, G.~Inverso, F.~Zwirner, On the moduli space of spontaneously broken $N=8$ supergravity, arXiv:1307.4389.
+\bibitem{Kl} R.~Klein, The vacuum structure of $SO(p,q)$ gauged maximal supergravity in four dimensions, master thesis, University of Groningen, 2014.
+\bibitem{Pa} D.~Partipilo, (Machine) learning supergravity vacua, PhD thesis, University of Padua, 2022.
+\bibitem{DI1} G.~Dall'Agata, G.~Inverso, On the vacua of $N=8$ gauged supergravity in 4 dimensions, Nucl.\ Phys.\ B 859 (2012) 70, arXiv:1112.3345.
+\bibitem{DI2} G.~Dall'Agata, G.~Inverso, de Sitter vacua in $N=8$ supergravity and slow-roll conditions, arXiv:1211.3414.
+\bibitem{DIM} G.~Dall'Agata, G.~Inverso, A.~Marrani, Symplectic deformations of gauged maximal supergravity, arXiv:1405.2437.
+\bibitem{DIT} G.~Dall'Agata, G.~Inverso, M.~Trigiante, Evidence for a family of $SO(8)$ gauged supergravity theories, Phys.\ Rev.\ Lett.\ 109 (2012) 201301, arXiv:1209.0760.
+\bibitem{DD} U.~H.~Danielsson, G.~Dibitetto, On the distribution of stable de Sitter vacua, arXiv:1212.4984.
+\bibitem{dWST} B.~de~Wit, H.~Samtleben, M.~Trigiante, The maximal $D=4$ supergravities, JHEP 0706 (2007) 049, arXiv:0705.2101.
+\bibitem{DGR} G.~Dibitetto, A.~Guarino, D.~Roest, Exceptional flux compactifications, arXiv:1202.0770.
+\bibitem{GST} A.~Gallerati, H.~Samtleben, M.~Trigiante, The $\mathcal N>2$ supersymmetric AdS vacua in maximal supergravity, JHEP 1412 (2014) 174, arXiv:1410.0711.
+\bibitem{G} A.~Guarino, CSO$_c$ superpotentials, arXiv:1508.05055.
+\bibitem{HW} C.~M.~Hull, Phys.\ Lett.\ B 142 (1984) 39 and 148 (1984) 297; C.~M.~Hull, N.~P.~Warner, Nucl.\ Phys.\ B 253 (1985) 675.
+\bibitem{KLPS} R.~Kallosh, A.~D.~Linde, S.~Prokushkin, M.~Shmakova, Gauged supergravities, de Sitter space and cosmology, Phys.\ Rev.\ D 65 (2002) 105016, arXiv:hep-th/0110089.
+\bibitem{KN1} H.~Kodama, M.~Nozawa, Classification and stability of vacua in maximal gauged supergravity, JHEP 1301 (2013) 045, arXiv:1210.4238.
+\bibitem{KN2} H.~Kodama, M.~Nozawa, Inflation in maximal gauged supergravities, arXiv:1502.01378.
+\bibitem{runs} Public runs of the two interval programs, branches \texttt{interval-tests-88} to \texttt{interval-tests-93} of \url{https://github.com/arhancanli/quantavane-two-source-de-sitter}. Numbers of the runs: \texttt{88}: 51704167933; \texttt{89}: 51704172625; \texttt{90}: 51712355504; \texttt{91}: 51712361471; \texttt{92}: 51730889067; \texttt{93}: 51823382337.
+\end{thebibliography}
+\end{document}
