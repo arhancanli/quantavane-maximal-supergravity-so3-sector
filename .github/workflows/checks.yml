@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: python3 -m pip install numpy python-flint
+      - run: python3 programs/one_point.py
+      - run: python3 programs/one_point.py ${{ github.run_id }}
       - run: python3 programs/lines_exact.py
       - run: python3 programs/lines_exact.py ${{ github.run_id }}
       - run: python3 programs/lines_points.py

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this paper or the programs, please cite them as below. The sector and its superpotential are due to A. Guarino, arXiv:1508.05055; for the SO(8) theory see also N. Bobev, T. Fischbacher and K. Pilch, arXiv:1909.10969."
+message: "If you use this paper or the programs, please cite them as below. The sector and its superpotential are due to A. Guarino, arXiv:1508.05055; for the SO(8) theory see also N. Bobev, T. Fischbacher and K. Pilch, arXiv:1909.10969. The de Sitter point of SO(4,4) in Theorem 1 and its masses are due to C. M. Hull and N. P. Warner, and for every dyonic parameter to G. Dall'Agata and G. Inverso, arXiv:1211.3414, and H. Kodama and M. Nozawa, arXiv:1210.4238."
 title: "An instability theorem for de Sitter points in the SO(3) x Z2 sector of four-dimensional maximal supergravity"
 authors:
   - family-names: Canli
@@ -7,7 +7,7 @@ authors:
     affiliation: Quantavane
     email: arhan@quantavane.com
 date-released: 2026-12-26
-version: "1.0"
+version: "2.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/arhancanli/quantavane-maximal-supergravity-so3-sector"
 preferred-citation:
@@ -58,3 +58,19 @@ references:
         given-names: Gianluca
     year: 2012
     url: "https://arxiv.org/abs/1211.3414"
+  - type: article
+    title: "Classification and stability of vacua in maximal gauged supergravity"
+    authors:
+      - family-names: Kodama
+        given-names: Hideo
+      - family-names: Nozawa
+        given-names: Masato
+    year: 2012
+    url: "https://arxiv.org/abs/1210.4238"
+  - type: article
+    title: "Six maximal supergravities with compact gauge groups in three to eight dimensions have no de Sitter critical points"
+    authors:
+      - family-names: Canli
+        given-names: Arhan
+    year: 2026
+    url: "https://github.com/arhancanli/quantavane-six-supergravities-no-de-sitter"

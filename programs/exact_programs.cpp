@@ -1,6 +1,6 @@
 // Exact check, modulo a random prime of 61 bits: what the two interval programs evaluate is what the paper defines.
 // The sources first/programs/cover.cpp and second/programs/boxes.cpp (with its lists terms*.txt) are included UNCHANGED; their formulas are evaluated with a number type
-// for the field with p elements in place of intervals, and compared with the three-label form of the paper (Theorem 5 and Lemma 6), computed here from A_a, b_a.
+// for the field with p elements in place of intervals, and compared with the three-label form of the paper (Theorem 6 and Lemma 7), computed here from A_a, b_a.
 // Points: all solutions of N = 8 (T, m, the angle and z are free; e^3 = C3 + i S3 is found from N = 8), every chart, every sign, both families |z_r| <= 512 and >= 512.
 // An identity that is false could pass by accident with probability <= 100*12*deg/p + 48*height/(60*1.1e15) at one point (see README); deg and height are
 // bounded by running the same code with the type Bd. The doubles 2./9 and 2./27 in cover.cpp are read as the fractions 2/9 and 2/27.

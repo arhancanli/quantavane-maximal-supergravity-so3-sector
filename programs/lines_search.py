@@ -2,8 +2,8 @@
 """Numerical search for critical points with V > 0 on the two lines Re v = 0 and |v| = 1 (floating point; a search, not a proof of completeness).
 Part A uses only the superpotential (W): the potential is restricted to the points that one of the two reflections fixes (Re v = Re u = 0, or |v| = |u| = 1),
         four real variables; critical points there are critical points of the full potential. For each point the full 6 x 6 matrix is computed.
-Part B uses the reduced functions of T1, T2 of Section 4 for SO(6,2), types I and II with beta > 1: type I must give nothing (Lemma 11), type II one family.
-Controls: the known points must be found (hit rate printed), and the test for a negative eigenvalue must find none at the exception of Theorem 1.
+Part B uses the reduced functions of T1, T2 of Section 5 for SO(6,2), types I and II with beta > 1: type I must give nothing (Lemma 12), type II one family.
+Controls: the known points must be found (hit rate printed), and the test for a negative eigenvalue must find none at the exception of Theorem 2.
 usage: lines_search.py [STARTS] [SEED]     Prints RESULT ... PASSED or OPEN; exit code 1 if a point without a negative eigenvalue or of type I is found, or a control fails."""
 import sys, time
 import numpy as np
